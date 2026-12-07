@@ -1,7 +1,7 @@
 // 'use client'
 //
 // import { createContext, useContext, useEffect, useState } from "react";
-// import type { Lynko, LynkoLink, LynkoTheme, SectionId } from "@/src/types/lynko";
+// import type { Lynko, LynkoButton, LynkoLink, LynkoTheme, SectionId } from "@/src/types/lynko";
 // import { defaultLynko } from "@/src/data/defaultLynko";
 //
 // type LynkoContextValue = {
@@ -13,6 +13,10 @@
 //     updateLink: (list: "socialLinks" | "socialsWebsite", index: number, link: LynkoLink) => void;
 //     addLink: (list: "socialLinks" | "socialsWebsite") => void;
 //     removeLink: (list: "socialLinks" | "socialsWebsite", index: number) => void;
+//     addButton: () => void;
+//     updateButton: (index: number, button: LynkoButton) => void;
+//     removeButton: (index: number) => void;
+//     moveButton: (index: number, direction: -1 | 1) => void;
 //     reset: () => void;
 // };
 //
@@ -78,12 +82,43 @@
 //         }));
 //     }
 //
+//     function addButton() {
+//         setLynko((prev) => ({
+//             ...prev,
+//             buttons: [...prev.buttons, { name: "new button", action: "link", url: "#" }],
+//         }));
+//     }
+//
+//     function updateButton(index: number, button: LynkoButton) {
+//         setLynko((prev) => ({
+//             ...prev,
+//             buttons: prev.buttons.map((item, i) => (i === index ? button : item)),
+//         }));
+//     }
+//
+//     function removeButton(index: number) {
+//         setLynko((prev) => ({
+//             ...prev,
+//             buttons: prev.buttons.filter((_, i) => i !== index),
+//         }));
+//     }
+//
+//     function moveButton(index: number, direction: -1 | 1) {
+//         setLynko((prev) => {
+//             const buttons = [...prev.buttons];
+//             const to = index + direction;
+//             if (to < 0 || to >= buttons.length) return prev;
+//             [buttons[index], buttons[to]] = [buttons[to], buttons[index]];
+//             return { ...prev, buttons };
+//         });
+//     }
+//
 //     function reset() {
 //         setLynko(defaultLynko);
 //     }
 //
 //     return (
-//         <LynkoContext.Provider value={{ lynko, setField, setColor, setTheme, moveSection, updateLink, addLink, removeLink, reset }}>
+//         <LynkoContext.Provider value={{ lynko, setField, setColor, setTheme, moveSection, updateLink, addLink, removeLink, addButton, updateButton, removeButton, moveButton, reset }}>
 //             {children}
 //         </LynkoContext.Provider>
 //     );

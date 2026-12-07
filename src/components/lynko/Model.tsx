@@ -75,8 +75,7 @@ export default function Model() {
 //         main: (
 //             <Main
 //                 description={lynko.description}
-//                 buttonLabel={lynko.buttonLabel}
-//                 onButtonClick={() => navigator.clipboard.writeText(lynko.description)}
+//                 buttons={lynko.buttons}
 //                 theme={theme}
 //             />
 //         ),

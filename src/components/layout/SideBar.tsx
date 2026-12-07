@@ -41,7 +41,7 @@ export default function Selector() {
 // ];
 //
 // export default function SideBar() {
-//     const { lynko, setField, setColor, setTheme, moveSection, updateLink, addLink, removeLink, reset } = useLynko();
+//     const { lynko, setField, setColor, setTheme, moveSection, updateLink, addLink, removeLink, addButton, updateButton, removeButton, moveButton, reset } = useLynko();
 //
 //     return (
 //         <nav className="h-screen overflow-y-auto backdrop-blur-3xl w-100 fixed z-50 border-r-1 flex flex-col gap-6 p-4">
@@ -73,7 +73,6 @@ export default function Selector() {
 //                 <input type="text" value={lynko.hello} onChange={(e) => setField("hello", e.target.value)} />
 //                 <input type="text" value={lynko.pronouns} onChange={(e) => setField("pronouns", e.target.value)} />
 //                 <textarea value={lynko.description} onChange={(e) => setField("description", e.target.value)} />
-//                 <input type="text" value={lynko.buttonLabel} onChange={(e) => setField("buttonLabel", e.target.value)} />
 //             </section>
 //
 //             <section className="flex flex-col gap-2">
@@ -87,6 +86,28 @@ export default function Selector() {
 //                         </div>
 //                     </div>
 //                 ))}
+//             </section>
+//
+//             <section className="flex flex-col gap-2">
+//                 <p>Buttons</p>
+//                 {lynko.buttons.map((button, index) => (
+//                     <div key={index} className="flex flex-col gap-1 border-b-1 pb-2">
+//                         <input type="text" value={button.name} onChange={(e) => updateButton(index, { ...button, name: e.target.value })} />
+//                         <select value={button.action} onChange={(e) => updateButton(index, { ...button, action: e.target.value as "copy" | "link" })}>
+//                             <option value="link">Open link</option>
+//                             <option value="copy">Copy description</option>
+//                         </select>
+//                         {button.action === "link" && (
+//                             <input type="url" value={button.url} onChange={(e) => updateButton(index, { ...button, url: e.target.value })} />
+//                         )}
+//                         <div className="flex gap-2">
+//                             <button disabled={index === 0} onClick={() => moveButton(index, -1)}>↑</button>
+//                             <button disabled={index === lynko.buttons.length - 1} onClick={() => moveButton(index, 1)}>↓</button>
+//                             <button onClick={() => removeButton(index)}>x</button>
+//                         </div>
+//                     </div>
+//                 ))}
+//                 <button onClick={addButton}>+ button</button>
 //             </section>
 //
 //             <section className="flex flex-col gap-2">

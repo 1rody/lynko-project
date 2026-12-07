@@ -19,26 +19,33 @@ export default function Main({ description, descriptionButtons }: { description:
 }
 // 'use client'
 //
-// import type { LynkoTheme } from "@/src/types/lynko";
+// import type { LynkoButton, LynkoTheme } from "@/src/types/lynko";
 //
 // type MainProps = {
 //     description: string;
-//     buttonLabel: string;
-//     onButtonClick: () => void;
+//     buttons: LynkoButton[];
 //     theme: LynkoTheme;
 // };
 //
-// export default function Main({ description, buttonLabel, onButtonClick, theme }: MainProps) {
+// export default function Main({ description, buttons, theme }: MainProps) {
+//     function handleClick(button: LynkoButton) {
+//         if (button.action === "copy") navigator.clipboard.writeText(description);
+//         else window.open(button.url, "_blank");
+//     }
+//
 //     return (
 //         <main id="main-content" className="flex mt-2 mb-1">
 //             <article className="flex flex-col gap-4 w-full">
-//                 <button
-//                     onClick={onButtonClick}
-//                     className="text-center uppercase font-black p-4 rounded-3xl w-full m-1"
-//                     style={{ backgroundColor: theme.button, color: theme.buttonText }}
-//                 >
-//                     {buttonLabel}
-//                 </button>
+//                 {buttons.map((button, index) => (
+//                     <button
+//                         key={index}
+//                         onClick={() => handleClick(button)}
+//                         className="text-center uppercase font-black p-4 rounded-3xl w-full m-1"
+//                         style={{ backgroundColor: theme.button, color: theme.buttonText }}
+//                     >
+//                         {button.name}
+//                     </button>
+//                 ))}
 //                 <p className="mt-4 font-black text-xl" style={{ color: theme.text }}>
 //                     {description}
 //                 </p>

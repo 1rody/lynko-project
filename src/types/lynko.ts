@@ -6,6 +6,12 @@
 //     icon: string;
 // };
 //
+// export type LynkoButton = {
+//     name: string;
+//     action: "copy" | "link";
+//     url: string;
+// };
+//
 // export type LynkoTheme = {
 //     background: string;
 //     text: string;
@@ -19,7 +25,7 @@
 //     hello: string;
 //     pronouns: string;
 //     description: string;
-//     buttonLabel: string;
+//     buttons: LynkoButton[];
 //     socialLinks: LynkoLink[];
 //     socialsWebsite: LynkoLink[];
 //     theme: LynkoTheme;

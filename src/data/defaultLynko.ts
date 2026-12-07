@@ -21,7 +21,9 @@
 //     hello: "Hi im lukas",
 //     pronouns: "he/him",
 //     description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, natus alias repellendus reiciendis delectus temporibus earum dolo.",
-//     buttonLabel: "Talk with me",
+//     buttons: [
+//         { name: "Talk with me", action: "copy", url: "" },
+//     ],
 //     socialLinks: [
 //         { name: "Twitter", url: "#", icon: "" },
 //         { name: "Facebook", url: "#", icon: "" },
