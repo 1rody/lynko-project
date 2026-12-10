@@ -24,7 +24,7 @@ export default function Footer({ socialLinks, socialsWebsite, theme }: FooterPro
                     <Link
                         key={index}
                         href={link.url}
-                        className="px-2 text-2xl rounded-3xl"
+                        className="px-2 text-2xl rounded-3xl hover:scale-105 active:scale-105 duration-200 cursor-pointer"
                         style={{ backgroundColor: theme.buttonText, color: theme.accent }}
                     >
                         {link.name}

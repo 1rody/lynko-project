@@ -1,14 +1,14 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState } from "react";
-import type { Lynko, LynkoButton, LynkoLink, LynkoStyle, LynkoTheme, SectionId } from "@/src/types/lynko";
-import { defaultLynko } from "@/src/data/defaultLynko";
+import type { Lynko, LynkoButton, LynkoLink, LynkoStyle, LynkoTheme, SectionId, ThemeName } from "@/src/types/lynko";
+import { defaultLynko, themes } from "@/src/data/defaultLynko";
 
 type LynkoContextValue = {
     lynko: Lynko;
     setField: <K extends keyof Lynko>(key: K, value: Lynko[K]) => void;
     setColor: (key: keyof LynkoTheme, value: string) => void;
-    setTheme: (theme: LynkoTheme) => void;
+    setTheme: (name: ThemeName) => void;
     setStyle: <K extends keyof LynkoStyle>(key: K, value: LynkoStyle[K]) => void;
     moveSection: (id: SectionId, direction: -1 | 1) => void;
     updateLink: (list: "socialLinks" | "socialsWebsite", index: number, link: LynkoLink) => void;
@@ -59,8 +59,12 @@ export function LynkoProvider({ children }: { children: React.ReactNode }) {
         setLynko((prev) => ({ ...prev, style: { ...prev.style, [key]: value } }));
     }
 
-    function setTheme(theme: LynkoTheme) {
-        setLynko((prev) => ({ ...prev, theme }));
+    function setTheme(name: ThemeName) {
+        setLynko((prev) => {
+            if (prev.themeName === name) return prev;
+            const savedThemes = { ...prev.savedThemes, [prev.themeName]: prev.theme };
+            return { ...prev, savedThemes, themeName: name, theme: savedThemes[name] ?? themes[name] };
+        });
     }
 
     function moveSection(id: SectionId, direction: -1 | 1) {

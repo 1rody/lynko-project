@@ -21,7 +21,7 @@ export default function Main({ description, buttons, theme }: MainProps) {
                     <button
                         key={index}
                         onClick={() => handleClick(button)}
-                        className="text-center uppercase font-black p-4 rounded-3xl w-full m-1"
+                        className="text-center uppercase font-black p-4 rounded-3xl w-full m-1 hover:scale-105 active:scale-105 duration-200 cursor-pointer"
                         style={{ backgroundColor: theme.button, color: theme.buttonText }}
                     >
                         {button.name}

@@ -98,6 +98,21 @@ function withAlpha(hex: string, opacity: number) {
 export default function Home() {
     const { theme, style } = lynko;
     const align = style.align as keyof typeof justify;
+    const position = style.bannerPosition;
+    const hasBanner = Boolean(lynko.bannerImage);
+    const sizes = { cover: "cover", contain: "contain", fill: "100% 100%" } as Record<string, string>;
+    const edge = "calc(" + style.bannerInset + "px - var(--card-pad))";
+    const banner = (first: boolean): React.CSSProperties => ({
+        backgroundImage: "url(" + lynko.bannerImage + ")",
+        backgroundSize: sizes[style.bannerFit],
+        minHeight: style.bannerHeight,
+        borderRadius: style.bannerRadius,
+        marginLeft: edge,
+        marginRight: edge,
+        marginTop: first && position !== "bottom" ? edge : undefined,
+        marginBottom: position === "bottom" ? edge : undefined,
+        padding: position === "behind" ? "24px calc(var(--card-pad) - " + style.bannerInset + "px)" : undefined,
+    });
     const blur = lynko.glass ? "blur(" + style.blur + "px)" : undefined;
 
     const sections: Record<string, React.ReactNode> = {
@@ -159,7 +174,13 @@ export default function Home() {
                     fontFamily: '"' + style.font + '", sans-serif',
                 }}
             >
-                {lynko.order.map((id) => <div key={id}>{sections[id]}</div>)}
+                {hasBanner && position === "top" && <div className="banner" style={banner(true)} />}
+                {lynko.order.map((id, index) => (
+                    hasBanner && position === "behind" && id === "header"
+                        ? <div key={id} className="banner behind" style={banner(index === 0)}>{sections[id]}</div>
+                        : <div key={id}>{sections[id]}</div>
+                ))}
+                {hasBanner && position === "bottom" && <div className="banner" style={banner(false)} />}
             </div>
         </div>
     );
@@ -186,11 +207,20 @@ export default function CopyButton({ text, label, style }: CopyButtonProps) {
 const globals = `* { box-sizing: border-box; margin: 0; }
 .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background-size: cover; background-position: center; }
 .card { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; padding: 32px; background-size: cover; background-position: center; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+.card { position: relative; overflow: hidden; --card-pad: 32px; padding: var(--card-pad); }
+.banner { background-position: center; background-repeat: no-repeat; flex-shrink: 0; }
+.banner.behind { display: flex; flex-direction: column; justify-content: flex-end; }
+h1 { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .card { --card-pad: 24px; } h1 { font-size: 60px; } }
 .display { font-family: var(--display); }
 .hello { font-size: 24px; }
 h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
 main { display: flex; flex-direction: column; gap: 16px; }
 .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: inherit; }
+.card { transition: transform 300ms; }
+.card:hover { transform: scale(1.05); }
+.btn, .website { transition: transform 200ms; }
+.btn:hover, .btn:active, .website:hover, .website:active { transform: scale(1.05); }
 .description { margin-top: 16px; font-weight: 900; font-size: 20px; }
 footer { display: flex; flex-direction: column; gap: 16px; }
 .socials { display: flex; gap: 16px; }
@@ -220,6 +250,7 @@ export async function downloadNext(lynko: Lynko) {
         ...lynko,
         backgroundImage: moveImage(root, lynko.backgroundImage, "card-background") ?? "",
         pageImage: moveImage(root, lynko.pageImage, "page-background") ?? "",
+        bannerImage: moveImage(root, lynko.bannerImage, "banner") ?? "",
     };
 
     root.file("package.json", packageJson(name));

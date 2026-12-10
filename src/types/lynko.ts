@@ -23,6 +23,9 @@ export type LynkoTheme = {
 
 export type LynkoAlign = "left" | "center" | "right";
 
+export type BannerPosition = "top" | "bottom" | "behind";
+export type BannerFit = "cover" | "contain" | "fill";
+
 export type LynkoStyle = {
     align: LynkoAlign;
     font: string;
@@ -32,7 +35,14 @@ export type LynkoStyle = {
     radius: number;
     blur: number;
     opacity: number;
+    bannerPosition: BannerPosition;
+    bannerHeight: number;
+    bannerFit: BannerFit;
+    bannerInset: number;
+    bannerRadius: number;
 };
+
+export type ThemeName = "dark" | "light";
 
 export type Lynko = {
     username: string;
@@ -43,8 +53,12 @@ export type Lynko = {
     socialLinks: LynkoLink[];
     socialsWebsite: LynkoLink[];
     theme: LynkoTheme;
+    themeName: ThemeName;
+    // custom colors of each theme, kept when switching
+    savedThemes: Partial<Record<ThemeName, LynkoTheme>>;
     backgroundImage?: string;
     pageImage?: string;
+    bannerImage?: string;
     glass: boolean;
     style: LynkoStyle;
     order: SectionId[];

@@ -26,6 +26,9 @@ export function cardStyle(lynko: Lynko) {
         backgroundImage: lynko.backgroundImage ? `url(${lynko.backgroundImage})` : undefined,
         backgroundSize: "cover",
         backgroundPosition: "center",
+        position: "relative",
+        overflow: "hidden",
+        padding: "var(--card-pad)",
         backdropFilter: lynko.glass ? `blur(${style.blur}px)` : undefined,
         WebkitBackdropFilter: lynko.glass ? `blur(${style.blur}px)` : undefined,
         border: `${style.borderWidth}px solid ${style.borderColor}`,
@@ -45,4 +48,42 @@ export function pageStyle(lynko: Lynko) {
         backgroundSize: "cover",
         backgroundPosition: "center",
     } as React.CSSProperties;
+}
+
+export const bannerSizes = {
+    cover: "cover",
+    contain: "contain",
+    fill: "100% 100%",
+};
+
+// banner glued to the card edge when inset is 0; --card-pad is the card padding
+export function bannerStyle(lynko: Lynko, first: boolean) {
+    const { style } = lynko;
+    const edge = `calc(${style.bannerInset}px - var(--card-pad))`;
+    const behind = style.bannerPosition === "behind";
+    const bottom = style.bannerPosition === "bottom";
+    return {
+        backgroundImage: `url(${lynko.bannerImage})`,
+        backgroundSize: bannerSizes[style.bannerFit],
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        minHeight: `${style.bannerHeight}px`,
+        borderRadius: `${style.bannerRadius}px`,
+        marginLeft: edge,
+        marginRight: edge,
+        marginTop: first && !bottom ? edge : undefined,
+        marginBottom: bottom ? edge : undefined,
+        padding: behind ? `24px calc(var(--card-pad) - ${style.bannerInset}px)` : undefined,
+        display: behind ? "flex" : undefined,
+        flexDirection: behind ? "column" : undefined,
+        justifyContent: behind ? "flex-end" : undefined,
+        flexShrink: 0,
+    } as React.CSSProperties;
+}
+
+export function toCss(style: React.CSSProperties) {
+    return Object.entries(style)
+        .filter(([, value]) => value !== undefined)
+        .map(([key, value]) => `${key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}:${value}`)
+        .join(";");
 }

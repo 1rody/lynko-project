@@ -1,5 +1,5 @@
 import type { Lynko, SectionId } from "@/src/types/lynko";
-import { googleFontsUrl, justifyByAlign, withAlpha } from "@/src/lib/lynkoStyle";
+import { bannerStyle, googleFontsUrl, justifyByAlign, toCss, withAlpha } from "@/src/lib/lynkoStyle";
 
 function escape(text: string) {
     return text
@@ -60,6 +60,13 @@ export function buildHtml(lynko: Lynko) {
     const glass = lynko.glass ? `backdrop-filter:blur(${style.blur}px);-webkit-backdrop-filter:blur(${style.blur}px);` : "";
     const card = `background-color:${cardColor};color:${theme.text};${background}${glass}border:${style.borderWidth}px solid ${style.borderColor};border-radius:${style.radius}px;text-align:${style.align};font-family:"${escape(style.font)}",sans-serif;`;
     const justify = justifyByAlign[style.align];
+    const position = style.bannerPosition;
+    const hasBanner = Boolean(lynko.bannerImage);
+    const bannerDiv = (first: boolean, inner = "") => `<div style="${escape(toCss(bannerStyle(lynko, first)))}">${inner}</div>`;
+    const content = lynko.order
+        .map((id, index) => (hasBanner && position === "behind" && id === "header" ? bannerDiv(index === 0, sections[id]) : `<div>${sections[id]}</div>`))
+        .join("");
+    const body = (hasBanner && position === "top" ? bannerDiv(true) : "") + content + (hasBanner && position === "bottom" ? bannerDiv(false) : "");
 
     return `<!doctype html>
 <html lang="en">
@@ -72,11 +79,18 @@ export function buildHtml(lynko: Lynko) {
         * { box-sizing: border-box; margin: 0; }
         body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
         .card { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; padding: 32px; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        .card { position: relative; overflow: hidden; --card-pad: 32px; padding: var(--card-pad); }
+        h1 { overflow-wrap: anywhere; }
+        @media (max-width: 640px) { .card { --card-pad: 24px; } h1 { font-size: 60px; } }
         .display { font-family: "${escape(style.displayFont)}", cursive; }
         .hello { font-size: 24px; }
         h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
         main { display: flex; flex-direction: column; gap: 16px; }
         .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; }
+        .card { transition: transform 300ms; }
+        .card:hover { transform: scale(1.05); }
+        .btn, .website { transition: transform 200ms; }
+        .btn:hover, .btn:active, .website:hover, .website:active { transform: scale(1.05); }
         .description { margin-top: 16px; font-weight: 900; font-size: 20px; }
         footer { display: flex; flex-direction: column; gap: 16px; }
         .socials { display: flex; gap: 16px; justify-content: ${justify}; }
@@ -86,7 +100,7 @@ export function buildHtml(lynko: Lynko) {
 </head>
 <body style="${pageBackground}">
     <div class="card" style="${card}">
-        ${lynko.order.map((id) => sections[id]).join("")}
+        ${body}
     </div>
 </body>
 </html>`;

@@ -1,9 +1,9 @@
 'use client'
 
 import { useLynko } from "@/src/context/LynkoContext";
-import { darkTheme, lightTheme } from "@/src/data/defaultLynko";
-import type { LynkoAlign, LynkoTheme, SectionId } from "@/src/types/lynko";
+import type { ThemeName, BannerFit, BannerPosition, LynkoAlign, LynkoTheme, SectionId } from "@/src/types/lynko";
 import Link from "next/link";
+import { useState } from "react";
 import { downloadLynko } from "@/src/lib/downloadLynko";
 import { downloadNext } from "@/src/lib/downloadNext";
 
@@ -16,6 +16,13 @@ const colorFields: { key: keyof LynkoTheme; label: string }[] = [
     { key: "page", label: "Page" },
 ];
 
+const themeNames: ThemeName[] = ["dark", "light"];
+const bannerPositions: { key: BannerPosition; label: string }[] = [
+    { key: "top", label: "Above" },
+    { key: "behind", label: "Behind text" },
+    { key: "bottom", label: "Below" },
+];
+const bannerFits: BannerFit[] = ["cover", "contain", "fill"];
 const aligns: LynkoAlign[] = ["left", "center", "right"];
 const fonts = ["Geist", "Inter", "Poppins", "Montserrat", "Roboto", "DM Sans", "Space Grotesk", "Playfair Display", "Badeen Display", "Bebas Neue", "Pacifico", "Lobster", "Press Start 2P"];
 
@@ -28,7 +35,9 @@ const ghostButton = "border-1 border-gray-200 rounded-4xl px-3 py-1 hover:border
 export default function SideBar() {
     const { lynko, setField, setColor, setTheme, setStyle, moveSection, updateLink, addLink, removeLink, addButton, updateButton, removeButton, moveButton, reset } = useLynko();
 
-    function handleBackground(e: React.ChangeEvent<HTMLInputElement>, key: "backgroundImage" | "pageImage") {
+    const [open, setOpen] = useState(false);
+
+    function handleBackground(e: React.ChangeEvent<HTMLInputElement>, key: "backgroundImage" | "pageImage" | "bannerImage") {
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
@@ -38,7 +47,11 @@ export default function SideBar() {
     }
 
     return (
-        <nav className="h-screen overflow-y-auto backdrop-blur-3xl bg-white/70 w-100 fixed z-50 border-r-1 border-gray-200 flex flex-col gap-4 p-4">
+        <>
+        <button onClick={() => setOpen(!open)} className={`${primaryButton} md:hidden fixed bottom-4 right-4 z-60 shadow-xl py-3 uppercase font-black`}>
+            {open ? "Preview" : "Edit"}
+        </button>
+        <nav className={`${open ? "flex" : "hidden"} md:flex h-screen overflow-y-auto backdrop-blur-3xl bg-white/70 w-full md:w-100 fixed z-50 border-r-1 border-gray-200 flex-col gap-4 p-4 pb-20 md:pb-4`}>
             <header className="flex items-center justify-between px-2">
                 <h2 className="font-badeen-display text-3xl"><Link href="/">Lynko.edit</Link></h2>
                 <button onClick={reset} className={ghostButton}>Reset</button>
@@ -47,8 +60,11 @@ export default function SideBar() {
             <section className={sectionStyle}>
                 <p className={titleStyle}>Theme</p>
                 <ol className="flex gap-2">
-                    <li className="flex-1"><button onClick={() => setTheme(darkTheme)} className={`${primaryButton} w-full`}>Dark</button></li>
-                    <li className="flex-1"><button onClick={() => setTheme(lightTheme)} className={`${ghostButton} w-full py-2`}>Light</button></li>
+                    {themeNames.map((name) => (
+                        <li key={name} className="flex-1">
+                            <button onClick={() => setTheme(name)} className={`${lynko.themeName === name ? primaryButton : ghostButton} w-full py-2 capitalize`}>{name}</button>
+                        </li>
+                    ))}
                 </ol>
             </section>
 
@@ -82,6 +98,52 @@ export default function SideBar() {
                         <button onClick={() => setField("pageImage", undefined)} className={`${ghostButton} hover:border-red-500 hover:text-red-500`}>Remove</button>
                     )}
                 </div>
+            </section>
+
+            <section className={sectionStyle}>
+                <p className={titleStyle}>Banner</p>
+                {lynko.bannerImage && (
+                    <div className="h-24 rounded-3xl bg-cover bg-center border-1 border-gray-200" style={{ backgroundImage: `url(${lynko.bannerImage})` }} />
+                )}
+                <div className="flex gap-2">
+                    <label className={`${primaryButton} flex-1 text-center cursor-pointer`}>
+                        {lynko.bannerImage ? "Change banner" : "Upload banner"}
+                        <input type="file" accept="image/*" onChange={(e) => handleBackground(e, "bannerImage")} className="hidden" />
+                    </label>
+                    {lynko.bannerImage && (
+                        <button onClick={() => setField("bannerImage", undefined)} className={`${ghostButton} hover:border-red-500 hover:text-red-500`}>Remove</button>
+                    )}
+                </div>
+                {lynko.bannerImage && (
+                    <>
+                        <ol className="flex gap-2">
+                            {bannerPositions.map((position) => (
+                                <li key={position.key} className="flex-1">
+                                    <button onClick={() => setStyle("bannerPosition", position.key)} className={`${lynko.style.bannerPosition === position.key ? primaryButton : ghostButton} w-full py-2 text-sm`}>{position.label}</button>
+                                </li>
+                            ))}
+                        </ol>
+                        <label className="flex justify-between items-center gap-4">
+                            <span>Height <span className="text-xs text-gray-500 font-mono">{lynko.style.bannerHeight}px</span></span>
+                            <input type="range" min={60} max={400} value={lynko.style.bannerHeight} onChange={(e) => setStyle("bannerHeight", Number(e.target.value))} className="accent-black" />
+                        </label>
+                        <ol className="flex gap-2">
+                            {bannerFits.map((fit) => (
+                                <li key={fit} className="flex-1">
+                                    <button onClick={() => setStyle("bannerFit", fit)} className={`${lynko.style.bannerFit === fit ? primaryButton : ghostButton} w-full py-2 text-sm capitalize`}>{fit}</button>
+                                </li>
+                            ))}
+                        </ol>
+                        <label className="flex justify-between items-center gap-4">
+                            <span>Padding <span className="text-xs text-gray-500 font-mono">{lynko.style.bannerInset}px</span></span>
+                            <input type="range" min={0} max={24} value={lynko.style.bannerInset} onChange={(e) => setStyle("bannerInset", Number(e.target.value))} className="accent-black" />
+                        </label>
+                        <label className="flex justify-between items-center gap-4">
+                            <span>Radius <span className="text-xs text-gray-500 font-mono">{lynko.style.bannerRadius}px</span></span>
+                            <input type="range" min={0} max={64} value={lynko.style.bannerRadius} onChange={(e) => setStyle("bannerRadius", Number(e.target.value))} className="accent-black" />
+                        </label>
+                    </>
+                )}
             </section>
 
             <section className={sectionStyle}>
@@ -235,5 +297,6 @@ export default function SideBar() {
                 <button onClick={() => downloadLynko(lynko)} className={`${ghostButton} py-3`}>Download HTML</button>
             </section>
         </nav>
+        </>
     )
 }

@@ -1,17 +1,122 @@
-# Lynko project
-What is link? an personal linktree generator with custom styles, layouts, native responsivness & downloadable, click create download and host in any place!
-made with nextjs lucide icons, icons 8 icons, typescript, and modern clean stacks like bun on background!
+# Lynko
 
-## Getting Started
+> **Lynko is a free idea: create your linktree, take it in any language, host it anywhere and use it as yours!**
 
-First, run the development server:
+A personal linktree generator with custom styles, layouts, native responsiveness and downloadable code.
+Click, create, download and host it in any place.
+
+---
+
+## ✨ Features
+
+**Editor**
+- Live preview: every change shows up instantly
+- Texts, buttons, social links and websites
+- Reorder the sections (header, main, footer) and the buttons
+
+**Style**
+- Dark and light themes, plus custom colors for the card and the page
+- Card background, page background and banner images
+- Banner above, behind or below the text, with fit, padding, radius and height
+- Glass effect with blur and opacity control
+- Border width, color and radius
+- Text alignment: left, center or right
+- Any font from Google Fonts
+
+**Export**
+- Ready-to-run **Next.js** project (`.zip`)
+- Single **HTML** file
+- Responsive on phone, tablet and desktop
+
+## 🧰 Stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 + React 19 |
+| Language | TypeScript |
+| Style | Tailwind CSS 4 |
+| Icons | Lucide, Icons8 |
+| Runtime | bun |
+
+## 🚀 Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000) and click **Create now**.
+
+### Running a downloaded lynko
+
+```bash
+unzip your-name-next.zip
+cd your-name
+bun install   # or npm install
+bun dev       # or npm run dev
+```
+
+To change texts, colors or links later, edit `lynko.json`.
+
+## 📁 Structure
+
+```
+src/
+├── app/            # pages (landing, creation)
+├── components/
+│   ├── landing/    # hero, how-to
+│   ├── layout/     # navigation, footer, editor sidebar
+│   └── lynko/      # the lynko model and its parts
+├── context/        # editor state (LynkoContext)
+├── data/           # default lynko and themes
+├── lib/            # styles and downloads (HTML / Next.js)
+├── styles/         # global css
+├── types/          # lynko types
+└── utils/          # helpers
+```
+
+---
+
+## 💜 Credits
+
+**Personally, the base design, the landing page and the idea are mine.**
+The back-end and the features were ideas created part by me and part by Claude.
+
+Best regards to Claude, which I used to build this.
+Special thanks to @detrew and to Claude, who made my bigger learning in Next.js possible, and to Claude, who helped me finish this project.
+
+### Author
+
+**Rody** · [@1rody](https://github.com/1rody) · creator and main author
+
+- The idea and the base design
+- Landing page and layout (navigation, footer, hero, how-to)
+- Lynko model modularized in parts (header, main, footer)
+- Editor sidebar idealized and mocked: theme, background, colors, information, sections order, buttons and links
+- Part of the downloads back-end
+
+### Contributor
+
+**Claude** · [Anthropic](https://www.anthropic.com/claude)
+
+- Editor reactivity: shared state (context), types and default data, so every sidebar control really changes the lynko
+- Downloads: single HTML file and ready-to-run Next.js project, together with Rody
+- Page background, glass effect, border, text alignment and Google Fonts
+- Banner with position, fit, padding and radius
+- Responsive editor (mobile edit/preview toggle) and browser tests
+
+### Code share (estimate)
+
+| | Code |
+|---|:---:|
+| Rody | ~60% |
+| Claude | ~40% |
+
+Idea, design and landing page: **100% Rody**.
+
+---
+
+## 🔮 What's next
+
+Maybe more updates soon!
+Want to give a suggestion? Talk to me.

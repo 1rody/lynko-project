@@ -1,4 +1,4 @@
-import type { Lynko, LynkoTheme } from "@/src/types/lynko";
+import type { Lynko, LynkoTheme, ThemeName } from "@/src/types/lynko";
 
 export const darkTheme: LynkoTheme = {
 background: "#ef4444",
@@ -18,6 +18,8 @@ export const lightTheme: LynkoTheme = {
      page: "#e5e5e5",
 };
 
+export const themes: Record<ThemeName, LynkoTheme> = { dark: darkTheme, light: lightTheme };
+
 export const defaultLynko: Lynko = {
     username: "LUKAS01X",
     hello: "Hi im lukas",
@@ -35,6 +37,8 @@ socialsWebsite: [
     { name: "luka.dev", url: "#", icon: "" },
     ],
     theme: darkTheme,
+    themeName: "dark",
+    savedThemes: {},
     glass: false,
     style: {
         align: "left",
@@ -45,6 +49,11 @@ socialsWebsite: [
         radius: 32,
         blur: 24,
         opacity: 35,
+        bannerPosition: "top",
+        bannerHeight: 140,
+        bannerFit: "cover",
+        bannerInset: 12,
+        bannerRadius: 24,
     },
     order: ["header", "main", "footer"],
 };
