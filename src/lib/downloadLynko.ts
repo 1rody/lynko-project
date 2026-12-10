@@ -1,4 +1,5 @@
 import type { Lynko, SectionId } from "@/src/types/lynko";
+import { LYNKO_URL } from "@/src/data/site";
 import { bannerStyle, googleFontsUrl, justifyByAlign, toCss, withAlpha } from "@/src/lib/lynkoStyle";
 
 function escape(text: string) {
@@ -81,12 +82,17 @@ export function buildHtml(lynko: Lynko) {
         .card { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; padding: 32px; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
         .card { position: relative; overflow: hidden; --card-pad: 32px; padding: var(--card-pad); }
         h1 { overflow-wrap: anywhere; }
-        @media (max-width: 640px) { .card { --card-pad: 24px; } h1 { font-size: 60px; } }
+        @media (max-width: 640px) { .card { --card-pad: 24px; } .description { font-size: 16px; line-height: 1.375; } h1 { font-size: 60px; } }
         .display { font-family: "${escape(style.displayFont)}", cursive; }
         .hello { font-size: 24px; }
         h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
         main { display: flex; flex-direction: column; gap: 16px; }
         .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; }
+        .made { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; font: 14px sans-serif; }
+        .made a { white-space: nowrap; color: #fff; background: rgb(0 0 0 / 0.6); backdrop-filter: blur(24px); border-radius: 32px; padding: 8px 16px; text-decoration: none; transition: transform 200ms; }
+        .made a:hover { transform: scale(1.05); }
+        .made .plus { width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        body { padding-bottom: 80px; }
         .card { transition: transform 300ms; }
         .card:hover { transform: scale(1.05); }
         .btn, .website { transition: transform 200ms; }
@@ -102,6 +108,7 @@ export function buildHtml(lynko: Lynko) {
     <div class="card" style="${card}">
         ${body}
     </div>
+    <aside class="made"><a href="${LYNKO_URL}" target="_blank">Created with <b>Lynko</b></a><a class="plus" href="${LYNKO_URL}/creation" target="_blank" title="Create your lynko">+</a></aside>
 </body>
 </html>`;
 }

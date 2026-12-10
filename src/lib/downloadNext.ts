@@ -1,5 +1,6 @@
 import JSZip from "jszip";
 import type { Lynko } from "@/src/types/lynko";
+import { LYNKO_URL } from "@/src/data/site";
 
 const packageJson = (name: string) => JSON.stringify({
     name,
@@ -182,6 +183,10 @@ export default function Home() {
                 ))}
                 {hasBanner && position === "bottom" && <div className="banner" style={banner(false)} />}
             </div>
+            <aside className="made">
+                <a href="LYNKO_URL" target="_blank">Created with <b>Lynko</b></a>
+                <a className="plus" href="LYNKO_URL/creation" target="_blank" title="Create your lynko">+</a>
+            </aside>
         </div>
     );
 }
@@ -211,12 +216,17 @@ const globals = `* { box-sizing: border-box; margin: 0; }
 .banner { background-position: center; background-repeat: no-repeat; flex-shrink: 0; }
 .banner.behind { display: flex; flex-direction: column; justify-content: flex-end; }
 h1 { overflow-wrap: anywhere; }
-@media (max-width: 640px) { .card { --card-pad: 24px; } h1 { font-size: 60px; } }
+@media (max-width: 640px) { .card { --card-pad: 24px; } .description { font-size: 16px; line-height: 1.375; } h1 { font-size: 60px; } }
 .display { font-family: var(--display); }
 .hello { font-size: 24px; }
 h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
 main { display: flex; flex-direction: column; gap: 16px; }
 .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: inherit; }
+.made { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; font: 14px sans-serif; }
+.made a { white-space: nowrap; color: #fff; background: rgb(0 0 0 / 0.6); backdrop-filter: blur(24px); border-radius: 32px; padding: 8px 16px; text-decoration: none; transition: transform 200ms; }
+.made a:hover { transform: scale(1.05); }
+.made .plus { width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.page { padding-bottom: 80px; }
 .card { transition: transform 300ms; }
 .card:hover { transform: scale(1.05); }
 .btn, .website { transition: transform 200ms; }
@@ -260,7 +270,7 @@ export async function downloadNext(lynko: Lynko) {
     root.file("README.md", readme(lynko.username));
     root.file("lynko.json", JSON.stringify(data, null, 2));
     root.file("app/layout.tsx", layout);
-    root.file("app/page.tsx", page);
+    root.file("app/page.tsx", page.replaceAll("LYNKO_URL", LYNKO_URL));
     root.file("app/globals.css", globals);
     root.file("components/CopyButton.tsx", copyButton);
 

@@ -7,7 +7,7 @@ export default function Creation() {
     <LynkoProvider>
       <SideBar/>
       <main className="h-screen w-full items-center justify-center">
-        <Model/>
+        <Model editor/>
       </main>
     </LynkoProvider>
   );

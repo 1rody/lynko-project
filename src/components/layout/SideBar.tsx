@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { downloadLynko } from "@/src/lib/downloadLynko";
 import { downloadNext } from "@/src/lib/downloadNext";
+import { downloadJson } from "@/src/lib/downloadJson";
 
 const colorFields: { key: keyof LynkoTheme; label: string }[] = [
     { key: "background", label: "Background" },
@@ -295,6 +296,7 @@ export default function SideBar() {
                 <p className={titleStyle}>Publish</p>
                 <button onClick={() => downloadNext(lynko)} className={`${primaryButton} py-3 uppercase font-black`}>Download Next.js</button>
                 <button onClick={() => downloadLynko(lynko)} className={`${ghostButton} py-3`}>Download HTML</button>
+                <button onClick={() => downloadJson(lynko)} className={`${ghostButton} py-3`}>Export JSON</button>
             </section>
         </nav>
         </>

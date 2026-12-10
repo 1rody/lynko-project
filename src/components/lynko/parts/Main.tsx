@@ -27,7 +27,7 @@ export default function Main({ description, buttons, theme }: MainProps) {
                         {button.name}
                     </button>
                 ))}
-                <p className="mt-4 font-black text-xl" style={{ color: theme.text }}>
+                <p className="mt-4 font-black text-base leading-snug sm:text-xl sm:leading-normal" style={{ color: theme.text }}>
                     {description}
                 </p>
             </article>

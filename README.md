@@ -26,6 +26,7 @@ Click, create, download and host it in any place.
 **Export**
 - Ready-to-run **Next.js** project (`.zip`)
 - Single **HTML** file
+- **JSON** export to self-host your lynko
 - Responsive on phone, tablet and desktop
 
 ## 🧰 Stack
@@ -47,6 +48,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) and click **Create now**.
 
+### Self-hosting your own lynko
+
+Lynko can host your own linktree too. Mine lives at `/lynko/rody`:
+
+1. Create your lynko in the editor (`/creation`).
+2. Click **Export JSON** in the sidebar.
+3. Replace `src/data/rody.json` with the downloaded file (or create a new route copying `src/app/lynko/rody`).
+4. Deploy on Vercel: your linktree is now at `your-domain/lynko/rody`.
+
+Every lynko page shows a small **Created with Lynko** badge with a **+** button to create a new one. The link comes from `src/data/site.ts` (`LYNKO_URL`): change it after deploying.
+
 ### Running a downloaded lynko
 
 ```bash
@@ -62,7 +74,7 @@ To change texts, colors or links later, edit `lynko.json`.
 
 ```
 src/
-├── app/            # pages (landing, creation)
+├── app/            # pages (landing, creation, lynko/rody)
 ├── components/
 │   ├── landing/    # hero, how-to
 │   ├── layout/     # navigation, footer, editor sidebar
