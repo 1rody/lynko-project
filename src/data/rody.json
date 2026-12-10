@@ -1,68 +1,59 @@
 {
-  "username": "RODY",
-  "hello": "Hi im rody",
-  "pronouns": "he/him",
-  "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, natus alias repellendus reiciendis delectus temporibus earum dolo.",
+  "username": "RO_DY",
+  "hello": "<||||||||||||||||} -}--                                     ",
+  "pronouns": "FOR ALL TIME ALWAYS </>",
+  "description": "Hello, Im RODOLFO aka as rody.\n im a Front-end Developer UI/UX designer and software engenier student on UCSAL (universidade catolica de salvador) . Wecolme to mi lynko!",
   "buttons": [
     {
-      "name": "Talk with me",
-      "action": "copy",
-      "url": ""
-    }
-  ],
-  "socialLinks": [
-    {
-      "name": "Twitter",
-      "url": "#",
-      "icon": ""
+      "name": "GITHUB",
+      "action": "link",
+      "url": "https://github.com/1rody"
     },
     {
-      "name": "Facebook",
-      "url": "#",
-      "icon": ""
+      "name": "LINKEDIN",
+      "action": "link",
+      "url": "https://www.linkedin.com/in/rodolfo-falc%C3%A3o-03b27a379/"
     },
     {
-      "name": "Instagram",
-      "url": "#",
-      "icon": ""
+      "name": "WEBSITE",
+      "action": "link",
+      "url": "https://www.rody.city"
     }
   ],
-  "socialsWebsite": [
-    {
-      "name": "luka.dev",
-      "url": "#",
-      "icon": ""
-    }
-  ],
+  "socialLinks": [],
+  "socialsWebsite": [],
   "theme": {
-    "background": "#ef4444",
+    "background": "#000000",
     "text": "#ffffff",
-    "accent": "#f87171",
-    "button": "#fecaca",
-    "buttonText": "#000000",
-    "page": "#1f1f1f"
+    "accent": "#000000",
+    "button": "#13111d",
+    "buttonText": "#ffffff",
+    "page": "#ffffff"
   },
   "themeName": "dark",
   "savedThemes": {},
-  "glass": false,
+  "glass": true,
   "style": {
-    "align": "left",
-    "font": "Geist",
+    "align": "center",
+    "font": "inter",
     "displayFont": "Badeen Display",
-    "borderWidth": 1,
-    "borderColor": "#93c5fd",
-    "radius": 32,
-    "blur": 24,
-    "opacity": 35,
-    "bannerPosition": "top",
-    "bannerHeight": 140,
+    "borderWidth": 0,
+    "borderColor": "#8c8c8c",
+    "radius": 39,
+    "blur": 20,
+    "opacity": 6,
+    "bannerPosition": "behind",
+    "bannerHeight": 158,
     "bannerFit": "cover",
-    "bannerInset": 12,
-    "bannerRadius": 24
+    "bannerInset": 8,
+    "bannerRadius": 28
   },
   "order": [
     "header",
     "main",
     "footer"
-  ]
+  ],
+  "pageImage": "/rody/page-background.jpg",
+  "backgroundImage": "",
+  "bannerImage": ""
 }

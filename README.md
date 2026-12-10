@@ -12,22 +12,27 @@ Click, create, download and host it in any place.
 **Editor**
 - Live preview: every change shows up instantly
 - Texts, buttons, social links and websites
+- Icons on links: pick any [Lucide](https://lucide.dev) icon or upload your own
+- Pronouns under the name or under the description
 - Reorder the sections (header, main, footer) and the buttons
 
 **Style**
-- Dark and light themes, plus custom colors for the card and the page
+- Dark and light themes, plus custom colors for the card and the page (each theme keeps your edits)
 - Card background, page background and banner images
 - Banner above, behind or below the text, with fit, padding, radius and height
 - Glass effect with blur and opacity control
 - Border width, color and radius
-- Text alignment: left, center or right
-- Any font from Google Fonts
+- Text alignment: left, center or right (website links can be aligned on their own)
+- Any font from Google Fonts, with a separate font for the buttons
+- Hover and click animations on the card and the buttons
+- Description text that rescales on mobile
 
 **Export**
 - Ready-to-run **Next.js** project (`.zip`)
 - Single **HTML** file
 - **JSON** export to self-host your lynko
 - Responsive on phone, tablet and desktop
+- **Created with Lynko** badge on every published lynko
 
 ## 🧰 Stack
 
@@ -36,7 +41,7 @@ Click, create, download and host it in any place.
 | Framework | Next.js 16 + React 19 |
 | Language | TypeScript |
 | Style | Tailwind CSS 4 |
-| Icons | Lucide, Icons8 |
+| Icons | Lucide (lucide-react), Icons8 |
 | Runtime | bun |
 
 ## 🚀 Getting started
@@ -50,14 +55,14 @@ Open [http://localhost:3000](http://localhost:3000) and click **Create now**.
 
 ### Self-hosting your own lynko
 
-Lynko can host your own linktree too. Mine lives at `/lynko/rody`:
+Lynko can host your own linktree too. Mine lives at [`/lynko/rody`](https://lynko-project.vercel.app/lynko/rody):
 
 1. Create your lynko in the editor (`/creation`).
 2. Click **Export JSON** in the sidebar.
-3. Replace `src/data/rody.json` with the downloaded file (or create a new route copying `src/app/lynko/rody`).
+3. Replace `src/data/rody.json` with the downloaded file (or create a new route copying `src/app/lynko/rody`). Images go in `public/rody/`.
 4. Deploy on Vercel: your linktree is now at `your-domain/lynko/rody`.
 
-Every lynko page shows a small **Created with Lynko** badge with a **+** button to create a new one. The link comes from `src/data/site.ts` (`LYNKO_URL`): change it after deploying.
+Every lynko page shows a small **Created with Lynko** badge with a **+** button to create a new one. The link comes from `src/data/site.ts` (`LYNKO_URL`, now `https://lynko-project.vercel.app`).
 
 ### Running a downloaded lynko
 
@@ -80,8 +85,8 @@ src/
 │   ├── layout/     # navigation, footer, editor sidebar
 │   └── lynko/      # the lynko model and its parts
 ├── context/        # editor state (LynkoContext)
-├── data/           # default lynko and themes
-├── lib/            # styles and downloads (HTML / Next.js)
+├── data/           # default lynko, themes, site url and my lynko (rody.json)
+├── lib/            # styles and downloads (HTML / Next.js / JSON)
 ├── styles/         # global css
 ├── types/          # lynko types
 └── utils/          # helpers
@@ -115,6 +120,9 @@ Special thanks to @detrew and to Claude, who made my bigger learning in Next.js 
 - Downloads: single HTML file and ready-to-run Next.js project, together with Rody
 - Page background, glass effect, border, text alignment and Google Fonts
 - Banner with position, fit, padding and radius
+- Themes that keep your edits, hover/click animations and mobile text rescale
+- Self-hosting route (`/lynko/rody`), JSON export and the Created with Lynko badge
+- Link icons (Lucide or upload), buttons font, pronouns place and website links alignment
 - Responsive editor (mobile edit/preview toggle) and browser tests
 
 ### Code share (estimate)

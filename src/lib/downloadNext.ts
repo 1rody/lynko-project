@@ -1,6 +1,7 @@
 import JSZip from "jszip";
 import type { Lynko } from "@/src/types/lynko";
 import { LYNKO_URL } from "@/src/data/site";
+import { withIconImages } from "@/src/lib/lynkoIcons";
 
 const packageJson = (name: string) => JSON.stringify({
     name,
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 function fontsUrl() {
-    const families = [...new Set([lynko.style.font, lynko.style.displayFont])]
+    const families = [...new Set([lynko.style.font, lynko.style.displayFont, lynko.style.buttonFont])]
         .map((font) => "family=" + font.trim().replaceAll(" ", "+"))
         .join("&");
     return "https://fonts.googleapis.com/css2?" + families + "&display=swap";
@@ -121,7 +122,7 @@ export default function Home() {
             <header>
                 <p className="display hello">{lynko.hello}</p>
                 <h1 className="display">{lynko.username}</h1>
-                <span style={{ color: theme.accent }}>{lynko.pronouns}</span>
+                {style.pronounsPlace === "name" && <span style={{ color: theme.accent }}>{lynko.pronouns}</span>}
             </header>
         ),
         main: (
@@ -134,18 +135,19 @@ export default function Home() {
                     return <a key={index} className="btn" style={buttonStyle} href={button.url ?? "#"} target="_blank">{button.name}</a>;
                 })}
                 <p className="description">{lynko.description}</p>
+                {style.pronounsPlace !== "name" && <span className="pronouns" style={{ color: theme.accent }}>{lynko.pronouns}</span>}
             </main>
         ),
         footer: (
             <footer>
                 <div className="socials" style={{ justifyContent: justify[align] }}>
                     {lynko.socialLinks.map((link, index) => (
-                        <a key={index} href={link.url} style={{ color: theme.text }}>{link.name}</a>
+                        <a key={index} href={link.url} style={{ color: theme.text }}>{link.icon && <img src={link.icon} alt="" width={20} height={20} />}{link.name}</a>
                     ))}
                 </div>
-                <div className="websites display" style={{ justifyContent: justify[align] }}>
+                <div className="websites display" style={{ justifyContent: justify[style.websitesAlign as keyof typeof justify] }}>
                     {lynko.socialsWebsite.map((link, index) => (
-                        <a key={index} className="website" href={link.url} style={{ background: theme.buttonText, color: theme.accent }}>{link.name}</a>
+                        <a key={index} className="website" href={link.url} style={{ background: theme.buttonText, color: theme.accent }}>{link.icon && <img src={link.icon} alt="" width={22} height={22} />}{link.name}</a>
                     ))}
                 </div>
             </footer>
@@ -159,6 +161,7 @@ export default function Home() {
                 backgroundColor: theme.page,
                 backgroundImage: lynko.pageImage ? "url(" + lynko.pageImage + ")" : undefined,
                 ["--display" as string]: '"' + style.displayFont + '", cursive',
+                ["--button" as string]: '"' + style.buttonFont + '", sans-serif',
             }}
         >
             <div
@@ -221,7 +224,7 @@ h1 { overflow-wrap: anywhere; }
 .hello { font-size: 24px; }
 h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
 main { display: flex; flex-direction: column; gap: 16px; }
-.btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: inherit; }
+.btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: var(--button); }
 .made { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; font: 14px sans-serif; }
 .made a { white-space: nowrap; color: #fff; background: rgb(0 0 0 / 0.6); backdrop-filter: blur(24px); border-radius: 32px; padding: 8px 16px; text-decoration: none; transition: transform 200ms; }
 .made a:hover { transform: scale(1.05); }
@@ -234,6 +237,8 @@ main { display: flex; flex-direction: column; gap: 16px; }
 .description { margin-top: 16px; font-weight: 900; font-size: 20px; }
 footer { display: flex; flex-direction: column; gap: 16px; }
 .socials { display: flex; gap: 16px; }
+.socials a, .website { display: inline-flex; align-items: center; gap: 4px; }
+main .pronouns { margin-top: -8px; }
 .websites { display: flex; gap: 16px; padding: 8px; }
 .website { padding: 0 8px; font-size: 24px; border-radius: 24px; text-decoration: none; }
 `;
@@ -257,7 +262,7 @@ export async function downloadNext(lynko: Lynko) {
     const root = zip.folder(name)!;
 
     const data: Lynko = {
-        ...lynko,
+        ...withIconImages(lynko),
         backgroundImage: moveImage(root, lynko.backgroundImage, "card-background") ?? "",
         pageImage: moveImage(root, lynko.pageImage, "page-background") ?? "",
         bannerImage: moveImage(root, lynko.bannerImage, "banner") ?? "",

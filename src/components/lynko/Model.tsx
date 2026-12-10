@@ -23,12 +23,14 @@ export function LynkoView({ lynko, editor = false }: { lynko: Lynko; editor?: bo
     const { theme } = lynko;
     const banner = Boolean(lynko.bannerImage);
     const position = lynko.style.bannerPosition;
+    const underName = lynko.style.pronounsPlace === "name";
 
     const sections: Record<SectionId, React.ReactNode> = {
-        header: <Header username={lynko.username} hello={lynko.hello} pronouns={lynko.pronouns} theme={theme} />,
+        header: <Header username={lynko.username} hello={lynko.hello} pronouns={underName ? lynko.pronouns : ""} theme={theme} />,
         main: (
             <Main
                     description={lynko.description}
+                    pronouns={underName ? "" : lynko.pronouns}
                     buttons={lynko.buttons}
                     theme={theme}
             />

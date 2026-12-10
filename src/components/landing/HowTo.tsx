@@ -21,7 +21,7 @@ export default function HowTo() {
                 <p className="max-w-5xl text-center">
                     Lynko is made for coders and for IA agents and YOU, download base → customize or code → publish.          
                 </p>
-                 <Image alt="Lynko" width={1000} height={600} className="md:min-w-3/4 lg:min-w-2/4 mt-20 mb-10 z-6 min-w-3/4 bg-black hover:scale-110 duration-200 rounded-4xl" src=""></Image>
+                 <Image alt="Lynko web creator" width={2160} height={1350} className="md:min-w-3/4 lg:min-w-2/4 mt-20 mb-10 z-6 min-w-3/4 shadow-xl hover:scale-110 duration-200 rounded-4xl" src="/assets/Creator.png"></Image>
 
             </div>
             <div className="flex gap-4 bg-white p-20 items-center justify-center w-full z-5">

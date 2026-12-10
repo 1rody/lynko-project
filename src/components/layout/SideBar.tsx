@@ -1,7 +1,9 @@
 'use client'
 
 import { useLynko } from "@/src/context/LynkoContext";
-import type { ThemeName, BannerFit, BannerPosition, LynkoAlign, LynkoTheme, SectionId } from "@/src/types/lynko";
+import { icons } from "lucide-react";
+import LynkoIcon from "@/src/components/lynko/parts/LynkoIcon";
+import type { LynkoLink, PronounsPlace, ThemeName, BannerFit, BannerPosition, LynkoAlign, LynkoTheme, SectionId } from "@/src/types/lynko";
 import Link from "next/link";
 import { useState } from "react";
 import { downloadLynko } from "@/src/lib/downloadLynko";
@@ -25,6 +27,11 @@ const bannerPositions: { key: BannerPosition; label: string }[] = [
 ];
 const bannerFits: BannerFit[] = ["cover", "contain", "fill"];
 const aligns: LynkoAlign[] = ["left", "center", "right"];
+const pronounsPlaces: { key: PronounsPlace; label: string }[] = [
+    { key: "name", label: "Under name" },
+    { key: "description", label: "Under description" },
+];
+const iconNames = Object.keys(icons);
 const fonts = ["Geist", "Inter", "Poppins", "Montserrat", "Roboto", "DM Sans", "Space Grotesk", "Playfair Display", "Badeen Display", "Bebas Neue", "Pacifico", "Lobster", "Press Start 2P"];
 
 const sectionStyle = "flex flex-col gap-3 border-1 border-gray-200 rounded-4xl p-4";
@@ -45,6 +52,35 @@ export default function SideBar() {
         reader.onload = () => setField(key, reader.result as string);
         reader.readAsDataURL(file);
         e.target.value = "";
+    }
+
+    function handleIcon(e: React.ChangeEvent<HTMLInputElement>, list: "socialLinks" | "socialsWebsite", index: number, link: LynkoLink) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => updateLink(list, index, { ...link, icon: reader.result as string });
+        reader.readAsDataURL(file);
+        e.target.value = "";
+    }
+
+    //icon row of a link: lucide name or uploaded image
+    function iconField(list: "socialLinks" | "socialsWebsite", index: number, link: LynkoLink) {
+        const lucideName = link.icon.startsWith("lucide:") ? link.icon.slice(7) : "";
+        return (
+            <div className="flex gap-2 items-center">
+                <span className="w-8 h-8 shrink-0 flex items-center justify-center rounded-full border-1 border-gray-200">
+                    <LynkoIcon icon={link.icon} size={16} />
+                </span>
+                <input type="text" list="lucide-icons" placeholder="Lucide icon (ex: Globe)" value={lucideName} onChange={(e) => updateLink(list, index, { ...link, icon: e.target.value ? `lucide:${e.target.value}` : "" })} className={`${inputStyle} text-sm`} />
+                <label className={`${ghostButton} cursor-pointer whitespace-nowrap text-sm`}>
+                    Upload
+                    <input type="file" accept="image/*" onChange={(e) => handleIcon(e, list, index, link)} className="hidden" />
+                </label>
+                {link.icon && (
+                    <button onClick={() => updateLink(list, index, { ...link, icon: "" })} className={`${ghostButton} hover:border-red-500 hover:text-red-500 text-sm`}>x</button>
+                )}
+            </div>
+        );
     }
 
     return (
@@ -205,6 +241,18 @@ export default function SideBar() {
                     <span className="text-sm">Display font (name & hello)</span>
                     <input type="text" list="google-fonts" value={lynko.style.displayFont} onChange={(e) => setStyle("displayFont", e.target.value)} className={inputStyle} />
                 </label>
+                <label className="flex flex-col gap-1">
+                    <span className="text-sm">Buttons font</span>
+                    <input type="text" list="google-fonts" value={lynko.style.buttonFont} onChange={(e) => setStyle("buttonFont", e.target.value)} className={inputStyle} />
+                </label>
+                <span className="text-sm">Pronouns</span>
+                <ol className="flex gap-2">
+                    {pronounsPlaces.map((place) => (
+                        <li key={place.key} className="flex-1">
+                            <button onClick={() => setStyle("pronounsPlace", place.key)} className={`${lynko.style.pronounsPlace === place.key ? primaryButton : ghostButton} w-full py-2 text-sm`}>{place.label}</button>
+                        </li>
+                    ))}
+                </ol>
             </section>
 
             <section className={sectionStyle}>
@@ -270,11 +318,17 @@ export default function SideBar() {
 
             <section className={sectionStyle}>
                 <p className={titleStyle}>Social links</p>
+                <datalist id="lucide-icons">
+                    {iconNames.map((name) => <option key={name} value={name} />)}
+                </datalist>
                 {lynko.socialLinks.map((link, index) => (
-                    <div key={index} className="flex gap-2 items-center">
+                    <div key={index} className="flex flex-col gap-2">
+                    <div className="flex gap-2 items-center">
                         <input type="text" placeholder="Name" value={link.name} onChange={(e) => updateLink("socialLinks", index, { ...link, name: e.target.value })} className={`${inputStyle} w-2/5`} />
                         <input type="url" placeholder="https://" value={link.url} onChange={(e) => updateLink("socialLinks", index, { ...link, url: e.target.value })} className={inputStyle} />
                         <button onClick={() => removeLink("socialLinks", index)} className={`${ghostButton} hover:border-red-500 hover:text-red-500`}>x</button>
+                    </div>
+                    {iconField("socialLinks", index, link)}
                     </div>
                 ))}
                 <button onClick={() => addLink("socialLinks")} className={primaryButton}>+ Link</button>
@@ -282,11 +336,21 @@ export default function SideBar() {
 
             <section className={sectionStyle}>
                 <p className={titleStyle}>Website</p>
+                <ol className="flex gap-2">
+                    {aligns.map((align) => (
+                        <li key={align} className="flex-1">
+                            <button onClick={() => setStyle("websitesAlign", align)} className={`${lynko.style.websitesAlign === align ? primaryButton : ghostButton} w-full py-2 capitalize text-sm`}>{align}</button>
+                        </li>
+                    ))}
+                </ol>
                 {lynko.socialsWebsite.map((link, index) => (
-                    <div key={index} className="flex gap-2 items-center">
+                    <div key={index} className="flex flex-col gap-2">
+                    <div className="flex gap-2 items-center">
                         <input type="text" placeholder="Name" value={link.name} onChange={(e) => updateLink("socialsWebsite", index, { ...link, name: e.target.value })} className={`${inputStyle} w-2/5`} />
                         <input type="url" placeholder="https://" value={link.url} onChange={(e) => updateLink("socialsWebsite", index, { ...link, url: e.target.value })} className={inputStyle} />
                         <button onClick={() => removeLink("socialsWebsite", index)} className={`${ghostButton} hover:border-red-500 hover:text-red-500`}>x</button>
+                    </div>
+                    {iconField("socialsWebsite", index, link)}
                     </div>
                 ))}
                 <button onClick={() => addLink("socialsWebsite")} className={primaryButton}>+ Website</button>

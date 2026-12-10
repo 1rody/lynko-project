@@ -1,5 +1,6 @@
 import type { Lynko, SectionId } from "@/src/types/lynko";
 import { LYNKO_URL } from "@/src/data/site";
+import { withIconImages } from "@/src/lib/lynkoIcons";
 import { bannerStyle, googleFontsUrl, justifyByAlign, toCss, withAlpha } from "@/src/lib/lynkoStyle";
 
 function escape(text: string) {
@@ -10,8 +11,12 @@ function escape(text: string) {
         .replaceAll('"', "&quot;");
 }
 
-export function buildHtml(lynko: Lynko) {
+export function buildHtml(data: Lynko) {
+    const lynko = withIconImages(data);
     const { theme } = lynko;
+    const underName = lynko.style.pronounsPlace === "name";
+    const pronouns = `<span class="pronouns" style="color:${theme.accent}">${escape(lynko.pronouns)}</span>`;
+    const icon = (src: string, size: number) => (src ? `<img src="${escape(src)}" alt="" width="${size}" height="${size}">` : "");
 
     const buttons = lynko.buttons
         .map((button) => {
@@ -24,11 +29,11 @@ export function buildHtml(lynko: Lynko) {
         .join("");
 
     const socialLinks = lynko.socialLinks
-        .map((link) => `<a href="${escape(link.url)}" style="color:${theme.text}">${escape(link.name)}</a>`)
+        .map((link) => `<a href="${escape(link.url)}" style="color:${theme.text}">${icon(link.icon, 20)}${escape(link.name)}</a>`)
         .join("");
 
     const websites = lynko.socialsWebsite
-        .map((link) => `<a class="website" href="${escape(link.url)}" style="background:${theme.buttonText};color:${theme.accent}">${escape(link.name)}</a>`)
+        .map((link) => `<a class="website" href="${escape(link.url)}" style="background:${theme.buttonText};color:${theme.accent}">${icon(link.icon, 22)}${escape(link.name)}</a>`)
         .join("");
 
     const sections: Record<SectionId, string> = {
@@ -36,12 +41,13 @@ export function buildHtml(lynko: Lynko) {
             <header>
                 <p class="display hello">${escape(lynko.hello)}</p>
                 <h1 class="display">${escape(lynko.username)}</h1>
-                <span style="color:${theme.accent}">${escape(lynko.pronouns)}</span>
+                ${underName ? pronouns : ""}
             </header>`,
         main: `
             <main>
                 ${buttons}
                 <p id="description" class="description">${escape(lynko.description)}</p>
+                ${underName ? "" : pronouns}
             </main>`,
         footer: `
             <footer>
@@ -87,7 +93,7 @@ export function buildHtml(lynko: Lynko) {
         .hello { font-size: 24px; }
         h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
         main { display: flex; flex-direction: column; gap: 16px; }
-        .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; }
+        .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: "${escape(style.buttonFont)}", sans-serif; }
         .made { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; font: 14px sans-serif; }
         .made a { white-space: nowrap; color: #fff; background: rgb(0 0 0 / 0.6); backdrop-filter: blur(24px); border-radius: 32px; padding: 8px 16px; text-decoration: none; transition: transform 200ms; }
         .made a:hover { transform: scale(1.05); }
@@ -100,7 +106,9 @@ export function buildHtml(lynko: Lynko) {
         .description { margin-top: 16px; font-weight: 900; font-size: 20px; }
         footer { display: flex; flex-direction: column; gap: 16px; }
         .socials { display: flex; gap: 16px; justify-content: ${justify}; }
-        .websites { display: flex; gap: 16px; justify-content: ${justify}; padding: 8px; }
+        .socials a, .website { display: inline-flex; align-items: center; gap: 4px; }
+        main .pronouns { margin-top: -8px; }
+        .websites { display: flex; gap: 16px; justify-content: ${justifyByAlign[style.websitesAlign]}; padding: 8px; }
         .website { padding: 0 8px; font-size: 24px; border-radius: 24px; text-decoration: none; }
     </style>
 </head>

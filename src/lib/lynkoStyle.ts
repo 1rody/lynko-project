@@ -12,7 +12,7 @@ export function withAlpha(hex: string, opacity: number) {
 }
 
 export function googleFontsUrl(lynko: Lynko) {
-    const families = [...new Set([lynko.style.font, lynko.style.displayFont])]
+    const families = [...new Set([lynko.style.font, lynko.style.displayFont, lynko.style.buttonFont])]
         .filter(Boolean)
         .map((font) => `family=${font.trim().replaceAll(" ", "+")}`)
         .join("&");
@@ -38,6 +38,8 @@ export function cardStyle(lynko: Lynko) {
         fontFamily: `"${style.font}", sans-serif`,
         "--lynko-display": `"${style.displayFont}", cursive`,
         "--lynko-justify": justifyByAlign[style.align],
+        "--lynko-websites-justify": justifyByAlign[style.websitesAlign],
+        "--lynko-button": `"${style.buttonFont}", sans-serif`,
     } as React.CSSProperties;
 }
 

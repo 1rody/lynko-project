@@ -4,11 +4,13 @@ import type { LynkoButton, LynkoTheme } from "@/src/types/lynko";
 
 type MainProps = {
     description: string;
+    // pronouns shown under the description, when chosen on the editor
+    pronouns?: string;
     buttons: LynkoButton[];
     theme: LynkoTheme;
 };
 
-export default function Main({ description, buttons, theme }: MainProps) {
+export default function Main({ description, pronouns, buttons, theme }: MainProps) {
     function handleClick(button: LynkoButton) {
         if (button.action === "copy") navigator.clipboard.writeText(description);
         else window.open(button.url, "_blank");
@@ -21,7 +23,7 @@ export default function Main({ description, buttons, theme }: MainProps) {
                     <button
                         key={index}
                         onClick={() => handleClick(button)}
-                        className="text-center uppercase font-black p-4 rounded-3xl w-full m-1 hover:scale-105 active:scale-105 duration-200 cursor-pointer"
+                        className="text-center uppercase font-black p-4 rounded-3xl w-full my-1 hover:scale-105 active:scale-105 duration-200 cursor-pointer [font-family:var(--lynko-button)]"
                         style={{ backgroundColor: theme.button, color: theme.buttonText }}
                     >
                         {button.name}
@@ -30,6 +32,7 @@ export default function Main({ description, buttons, theme }: MainProps) {
                 <p className="mt-4 font-black text-base leading-snug sm:text-xl sm:leading-normal" style={{ color: theme.text }}>
                     {description}
                 </p>
+                {pronouns && <span className="-mt-2" style={{ color: theme.accent }}>{pronouns}</span>}
             </article>
         </main>
     )

@@ -5,6 +5,7 @@ export type SectionId = "header" | "main" | "footer";
 export type LynkoLink = {
     name: string;
     url: string;
+    // "" = no icon, "lucide:Name" = lucide icon, "data:..." = uploaded image
     icon: string;
 };
 export type LynkoButton = {
@@ -26,10 +27,15 @@ export type LynkoAlign = "left" | "center" | "right";
 export type BannerPosition = "top" | "bottom" | "behind";
 export type BannerFit = "cover" | "contain" | "fill";
 
+export type PronounsPlace = "name" | "description";
+
 export type LynkoStyle = {
     align: LynkoAlign;
+    websitesAlign: LynkoAlign;
+    pronounsPlace: PronounsPlace;
     font: string;
     displayFont: string;
+    buttonFont: string;
     borderWidth: number;
     borderColor: string;
     radius: number;

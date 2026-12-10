@@ -42,8 +42,11 @@ socialsWebsite: [
     glass: false,
     style: {
         align: "left",
+        websitesAlign: "right",
+        pronounsPlace: "name",
         font: "Geist",
         displayFont: "Badeen Display",
+        buttonFont: "Geist",
         borderWidth: 1,
         borderColor: "#93c5fd",
         radius: 32,

@@ -14,7 +14,7 @@ export default function Header({ username, hello, pronouns, theme }: HeaderProps
         <header id="header-content" style={{ color: theme.text }}>
             <p className="[font-family:var(--lynko-display)] text-2xl">{hello}</p>
             <h1 className="text-6xl sm:text-7xl break-words [font-family:var(--lynko-display)] -mt-4 relative z-5">{username}</h1>
-            <span style={{ color: theme.accent }}>{pronouns}</span>
+            {pronouns && <span style={{ color: theme.accent }}>{pronouns}</span>}
         </header>
     )
 }
