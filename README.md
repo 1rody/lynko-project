@@ -121,8 +121,7 @@ Special thanks to @detrew and to Claude, who made my bigger learning in Next.js 
 - Page background, glass effect, border, text alignment and Google Fonts
 - Banner with position, fit, padding and radius
 - Themes that keep your edits, hover/click animations and mobile text rescale
-- Self-hosting route (`/lynko/rody`), JSON export and the Created with Lynko badge
-- Landing clip of the editor customizing a lynko (`public/assets/LynkoClip.webm`)
+- Landing clip of the editor creating a lynko from the mock (`public/assets/LynkoClip.webm` / `.mp4`)
 - Link and button icons (Lucide or upload), buttons font, pronouns place and website links alignment
 - Responsive editor (mobile edit/preview toggle) and browser tests
 

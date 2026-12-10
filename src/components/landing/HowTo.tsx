@@ -20,7 +20,7 @@ export default function HowTo() {
                 <p className="max-w-5xl text-center">
                     Lynko is made for coders and for IA agents and YOU, download base → customize or code → publish.          
                 </p>
-                 {/* clip of the editor customizing a lynko, the poster is my lynko */}
+                 {/* clip of the editor creating the billie lynko, the poster is my lynko */}
                  <motion.video
                     initial={{ opacity: 0, y: 40, scale: 0.95 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -29,13 +29,15 @@ export default function HowTo() {
                     width={1000}
                     height={600}
                     poster="/assets/RodyLynko.png"
-                    src="/assets/LynkoClip.webm"
                     autoPlay
                     muted
                     loop
                     playsInline
                     className="md:min-w-3/4 lg:min-w-2/4 aspect-[5/3] object-cover mt-20 mb-10 z-6 min-w-3/4 shadow-xl hover:scale-110 duration-200 rounded-4xl"
-                 />
+                 >
+                    <source src="/assets/LynkoClip.webm" type="video/webm" />
+                    <source src="/assets/LynkoClip.mp4" type="video/mp4" />
+                 </motion.video>
 
             </div>
             <div className="flex gap-4 bg-white p-20 items-center justify-center w-full z-5">
