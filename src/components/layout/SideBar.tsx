@@ -4,6 +4,7 @@ import { useLynko } from "@/src/context/LynkoContext";
 import { darkTheme, lightTheme } from "@/src/data/defaultLynko";
 import type { LynkoTheme, SectionId } from "@/src/types/lynko";
 import Link from "next/link";
+import { downloadLynko } from "@/src/lib/downloadLynko";
 
 const colorFields: { key: keyof LynkoTheme; label: string }[] = [
     { key: "background", label: "Background" },
@@ -22,6 +23,15 @@ const ghostButton = "border-1 border-gray-200 rounded-4xl px-3 py-1 hover:border
 export default function SideBar() {
     const { lynko, setField, setColor, setTheme, moveSection, updateLink, addLink, removeLink, addButton, updateButton, removeButton, moveButton, reset } = useLynko();
 
+    function handleBackground(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => setField("backgroundImage", reader.result as string);
+        reader.readAsDataURL(file);
+        e.target.value = "";
+    }
+
     return (
         <nav className="h-screen overflow-y-auto backdrop-blur-3xl bg-white/70 w-100 fixed z-50 border-r-1 border-gray-200 flex flex-col gap-4 p-4">
             <header className="flex items-center justify-between px-2">
@@ -35,6 +45,22 @@ export default function SideBar() {
                     <li className="flex-1"><button onClick={() => setTheme(darkTheme)} className={`${primaryButton} w-full`}>Dark</button></li>
                     <li className="flex-1"><button onClick={() => setTheme(lightTheme)} className={`${ghostButton} w-full py-2`}>Light</button></li>
                 </ol>
+            </section>
+
+            <section className={sectionStyle}>
+                <p className={titleStyle}>Background</p>
+                {lynko.backgroundImage && (
+                    <div className="h-24 rounded-3xl bg-cover bg-center border-1 border-gray-200" style={{ backgroundImage: `url(${lynko.backgroundImage})` }} />
+                )}
+                <div className="flex gap-2">
+                    <label className={`${primaryButton} flex-1 text-center cursor-pointer`}>
+                        {lynko.backgroundImage ? "Change image" : "Upload image"}
+                        <input type="file" accept="image/*" onChange={handleBackground} className="hidden" />
+                    </label>
+                    {lynko.backgroundImage && (
+                        <button onClick={() => setField("backgroundImage", undefined)} className={`${ghostButton} hover:border-red-500 hover:text-red-500`}>Remove</button>
+                    )}
+                </div>
             </section>
 
             <section className={sectionStyle}>
@@ -125,7 +151,7 @@ export default function SideBar() {
             <section className={`${sectionStyle} mt-auto`}>
                 <p className={titleStyle}>Publish</p>
                 <button className={`${primaryButton} py-3 uppercase font-black`}>Save and host</button>
-                <button className={`${ghostButton} py-3`}>Download source</button>
+                <button onClick={() => downloadLynko(lynko)} className={`${ghostButton} py-3`}>Download source</button>
             </section>
         </nav>
     )

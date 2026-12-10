@@ -35,7 +35,12 @@ export function LynkoProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     useEffect(() => {
-        if (loaded) localStorage.setItem(STORAGE_KEY, JSON.stringify(lynko));
+        if (!loaded) return;
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(lynko));
+        } catch {
+            console.warn("lynko: localStorage is full, the background image is too big to be saved");
+        }
     }, [lynko, loaded]);
 
     function setField<K extends keyof Lynko>(key: K, value: Lynko[K]) {

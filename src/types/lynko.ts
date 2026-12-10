@@ -29,5 +29,6 @@ export type Lynko = {
     socialLinks: LynkoLink[];
     socialsWebsite: LynkoLink[];
     theme: LynkoTheme;
+    backgroundImage?: string;
     order: SectionId[];
 };

@@ -24,7 +24,13 @@ export default function Model() {
     }
     return (
         <section className="h-screen absolute z-4 flex w-full items-center justify-center">
-            <div id="lynk-model"  className="flex gap-4 flex-col rounded-4xl p-8 w-100 border-1 border-blue-300/10 shadow-xl" style={{ backgroundColor: theme.background, color: theme.text }}>
+            <div id="lynk-model"  className="flex gap-4 flex-col rounded-4xl p-8 w-100 border-1 border-blue-300/10 shadow-xl" style={{
+                backgroundColor: theme.background,
+                color: theme.text,
+                backgroundImage: lynko.backgroundImage ? `url(${lynko.backgroundImage})` : undefined,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+            }}>
                     {lynko.order.map((id) => (
                         <div key={id}>{sections[id]}</div>
                     ))}
