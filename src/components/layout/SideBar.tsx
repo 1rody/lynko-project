@@ -3,7 +3,7 @@
 import { useLynko } from "@/src/context/LynkoContext";
 import { icons } from "lucide-react";
 import LynkoIcon from "@/src/components/lynko/parts/LynkoIcon";
-import type { LynkoLink, PronounsPlace, ThemeName, BannerFit, BannerPosition, LynkoAlign, LynkoTheme, SectionId } from "@/src/types/lynko";
+import type { PronounsPlace, ThemeName, BannerFit, BannerPosition, LynkoAlign, LynkoTheme, SectionId } from "@/src/types/lynko";
 import Link from "next/link";
 import { useState } from "react";
 import { downloadLynko } from "@/src/lib/downloadLynko";
@@ -54,30 +54,30 @@ export default function SideBar() {
         e.target.value = "";
     }
 
-    function handleIcon(e: React.ChangeEvent<HTMLInputElement>, list: "socialLinks" | "socialsWebsite", index: number, link: LynkoLink) {
+    function handleIcon(e: React.ChangeEvent<HTMLInputElement>, onChange: (icon: string) => void) {
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => updateLink(list, index, { ...link, icon: reader.result as string });
+        reader.onload = () => onChange(reader.result as string);
         reader.readAsDataURL(file);
         e.target.value = "";
     }
 
-    //icon row of a link: lucide name or uploaded image
-    function iconField(list: "socialLinks" | "socialsWebsite", index: number, link: LynkoLink) {
-        const lucideName = link.icon.startsWith("lucide:") ? link.icon.slice(7) : "";
+    //icon row of a link or button: lucide name or uploaded image
+    function iconField(icon: string, onChange: (icon: string) => void) {
+        const lucideName = icon.startsWith("lucide:") ? icon.slice(7) : "";
         return (
             <div className="flex gap-2 items-center">
                 <span className="w-8 h-8 shrink-0 flex items-center justify-center rounded-full border-1 border-gray-200">
-                    <LynkoIcon icon={link.icon} size={16} />
+                    <LynkoIcon icon={icon} size={16} />
                 </span>
-                <input type="text" list="lucide-icons" placeholder="Lucide icon (ex: Globe)" value={lucideName} onChange={(e) => updateLink(list, index, { ...link, icon: e.target.value ? `lucide:${e.target.value}` : "" })} className={`${inputStyle} text-sm`} />
+                <input type="text" list="lucide-icons" placeholder="Lucide icon (ex: Globe)" value={lucideName} onChange={(e) => onChange(e.target.value ? `lucide:${e.target.value}` : "")} className={`${inputStyle} text-sm`} />
                 <label className={`${ghostButton} cursor-pointer whitespace-nowrap text-sm`}>
                     Upload
-                    <input type="file" accept="image/*" onChange={(e) => handleIcon(e, list, index, link)} className="hidden" />
+                    <input type="file" accept="image/*" onChange={(e) => handleIcon(e, onChange)} className="hidden" />
                 </label>
-                {link.icon && (
-                    <button onClick={() => updateLink(list, index, { ...link, icon: "" })} className={`${ghostButton} hover:border-red-500 hover:text-red-500 text-sm`}>x</button>
+                {icon && (
+                    <button onClick={() => onChange("")} className={`${ghostButton} hover:border-red-500 hover:text-red-500 text-sm`}>x</button>
                 )}
             </div>
         );
@@ -299,6 +299,7 @@ export default function SideBar() {
                 {lynko.buttons.map((button, index) => (
                     <div key={index} className="flex flex-col gap-2 border-1 border-gray-200 rounded-3xl p-3">
                         <input type="text" placeholder="Label" value={button.name} onChange={(e) => updateButton(index, { ...button, name: e.target.value })} className={inputStyle} />
+                        {iconField(button.icon ?? "", (icon) => updateButton(index, { ...button, icon }))}
                         <select value={button.action} onChange={(e) => updateButton(index, { ...button, action: e.target.value as "copy" | "link" })} className={inputStyle}>
                             <option value="link">Open link</option>
                             <option value="copy">Copy description</option>
@@ -328,7 +329,7 @@ export default function SideBar() {
                         <input type="url" placeholder="https://" value={link.url} onChange={(e) => updateLink("socialLinks", index, { ...link, url: e.target.value })} className={inputStyle} />
                         <button onClick={() => removeLink("socialLinks", index)} className={`${ghostButton} hover:border-red-500 hover:text-red-500`}>x</button>
                     </div>
-                    {iconField("socialLinks", index, link)}
+                    {iconField(link.icon, (icon) => updateLink("socialLinks", index, { ...link, icon }))}
                     </div>
                 ))}
                 <button onClick={() => addLink("socialLinks")} className={primaryButton}>+ Link</button>
@@ -350,7 +351,7 @@ export default function SideBar() {
                         <input type="url" placeholder="https://" value={link.url} onChange={(e) => updateLink("socialsWebsite", index, { ...link, url: e.target.value })} className={inputStyle} />
                         <button onClick={() => removeLink("socialsWebsite", index)} className={`${ghostButton} hover:border-red-500 hover:text-red-500`}>x</button>
                     </div>
-                    {iconField("socialsWebsite", index, link)}
+                    {iconField(link.icon, (icon) => updateLink("socialsWebsite", index, { ...link, icon }))}
                     </div>
                 ))}
                 <button onClick={() => addLink("socialsWebsite")} className={primaryButton}>+ Website</button>

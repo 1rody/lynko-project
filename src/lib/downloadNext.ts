@@ -130,9 +130,9 @@ export default function Home() {
                 {lynko.buttons.map((button, index) => {
                     const buttonStyle = { background: theme.button, color: theme.buttonText };
                     if (button.action === "copy") {
-                        return <CopyButton key={index} text={lynko.description} label={button.name} style={buttonStyle} />;
+                        return <CopyButton key={index} text={lynko.description} label={button.name} icon={button.icon} style={buttonStyle} />;
                     }
-                    return <a key={index} className="btn" style={buttonStyle} href={button.url ?? "#"} target="_blank">{button.name}</a>;
+                    return <a key={index} className="btn" style={buttonStyle} href={button.url ?? "#"} target="_blank">{button.icon && <img src={button.icon} alt="" width={20} height={20} />}{button.name}</a>;
                 })}
                 <p className="description">{lynko.description}</p>
                 {style.pronounsPlace !== "name" && <span className="pronouns" style={{ color: theme.accent }}>{lynko.pronouns}</span>}
@@ -200,12 +200,14 @@ const copyButton = `"use client";
 type CopyButtonProps = {
     text: string;
     label: string;
+    icon?: string;
     style: React.CSSProperties;
 };
 
-export default function CopyButton({ text, label, style }: CopyButtonProps) {
+export default function CopyButton({ text, label, icon, style }: CopyButtonProps) {
     return (
         <button className="btn" style={style} onClick={() => navigator.clipboard.writeText(text)}>
+            {icon && <img src={icon} alt="" width={20} height={20} />}
             {label}
         </button>
     );
@@ -224,7 +226,7 @@ h1 { overflow-wrap: anywhere; }
 .hello { font-size: 24px; }
 h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
 main { display: flex; flex-direction: column; gap: 16px; }
-.btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: var(--button); }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: var(--button); }
 .made { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; font: 14px sans-serif; }
 .made a { white-space: nowrap; color: #fff; background: rgb(0 0 0 / 0.6); backdrop-filter: blur(24px); border-radius: 32px; padding: 8px 16px; text-decoration: none; transition: transform 200ms; }
 .made a:hover { transform: scale(1.05); }

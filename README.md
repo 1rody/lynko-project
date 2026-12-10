@@ -12,7 +12,7 @@ Click, create, download and host it in any place.
 **Editor**
 - Live preview: every change shows up instantly
 - Texts, buttons, social links and websites
-- Icons on links: pick any [Lucide](https://lucide.dev) icon or upload your own
+- Icons on links and buttons: pick any [Lucide](https://lucide.dev) icon or upload your own
 - Pronouns under the name or under the description
 - Reorder the sections (header, main, footer) and the buttons
 
@@ -122,7 +122,8 @@ Special thanks to @detrew and to Claude, who made my bigger learning in Next.js 
 - Banner with position, fit, padding and radius
 - Themes that keep your edits, hover/click animations and mobile text rescale
 - Self-hosting route (`/lynko/rody`), JSON export and the Created with Lynko badge
-- Link icons (Lucide or upload), buttons font, pronouns place and website links alignment
+- Landing clip of the editor customizing a lynko (`public/assets/LynkoClip.webm`)
+- Link and button icons (Lucide or upload), buttons font, pronouns place and website links alignment
 - Responsive editor (mobile edit/preview toggle) and browser tests
 
 ### Code share (estimate)

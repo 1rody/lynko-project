@@ -1,6 +1,7 @@
 'use client'
 
 import type { LynkoButton, LynkoTheme } from "@/src/types/lynko";
+import LynkoIcon from "@/src/components/lynko/parts/LynkoIcon";
 
 type MainProps = {
     description: string;
@@ -23,9 +24,10 @@ export default function Main({ description, pronouns, buttons, theme }: MainProp
                     <button
                         key={index}
                         onClick={() => handleClick(button)}
-                        className="text-center uppercase font-black p-4 rounded-3xl w-full my-1 hover:scale-105 active:scale-105 duration-200 cursor-pointer [font-family:var(--lynko-button)]"
+                        className="flex items-center justify-center gap-2 text-center uppercase font-black p-4 rounded-3xl w-full my-1 hover:scale-105 active:scale-105 duration-200 cursor-pointer [font-family:var(--lynko-button)]"
                         style={{ backgroundColor: theme.button, color: theme.buttonText }}
                     >
+                        <LynkoIcon icon={button.icon ?? ""} />
                         {button.name}
                     </button>
                 ))}

@@ -22,9 +22,9 @@ export function buildHtml(data: Lynko) {
         .map((button) => {
             const style = `background:${theme.button};color:${theme.buttonText}`;
             if (button.action === "copy") {
-                return `<button class="btn" style="${style}" onclick="navigator.clipboard.writeText(document.getElementById('description').innerText)">${escape(button.name)}</button>`;
+                return `<button class="btn" style="${style}" onclick="navigator.clipboard.writeText(document.getElementById('description').innerText)">${icon(button.icon ?? "", 20)}${escape(button.name)}</button>`;
             }
-            return `<a class="btn" style="${style}" href="${escape(button.url ?? "#")}" target="_blank">${escape(button.name)}</a>`;
+            return `<a class="btn" style="${style}" href="${escape(button.url ?? "#")}" target="_blank">${icon(button.icon ?? "", 20)}${escape(button.name)}</a>`;
         })
         .join("");
 
@@ -93,7 +93,7 @@ export function buildHtml(data: Lynko) {
         .hello { font-size: 24px; }
         h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
         main { display: flex; flex-direction: column; gap: 16px; }
-        .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: "${escape(style.buttonFont)}", sans-serif; }
+        .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; font-family: "${escape(style.buttonFont)}", sans-serif; }
         .made { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; font: 14px sans-serif; }
         .made a { white-space: nowrap; color: #fff; background: rgb(0 0 0 / 0.6); backdrop-filter: blur(24px); border-radius: 32px; padding: 8px 16px; text-decoration: none; transition: transform 200ms; }
         .made a:hover { transform: scale(1.05); }

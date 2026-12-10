@@ -19,6 +19,7 @@ function linksWithImages(links: LynkoLink[], color: string) {
 export function withIconImages(lynko: Lynko): Lynko {
     return {
         ...lynko,
+        buttons: lynko.buttons.map((button) => ({ ...button, icon: iconToImage(button.icon ?? "", lynko.theme.buttonText) })),
         socialLinks: linksWithImages(lynko.socialLinks, lynko.theme.text),
         socialsWebsite: linksWithImages(lynko.socialsWebsite, lynko.theme.accent),
     };

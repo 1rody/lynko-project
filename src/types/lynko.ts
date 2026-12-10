@@ -12,6 +12,8 @@ export type LynkoButton = {
     name: string;
     action: "copy" | "link";
     url?: string;
+    // same format of LynkoLink icon
+    icon?: string;
 };
 export type LynkoTheme = {
     background: string;
