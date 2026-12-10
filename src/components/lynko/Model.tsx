@@ -31,6 +31,7 @@ export function LynkoView({ lynko, editor = false }: { lynko: Lynko; editor?: bo
             <Main
                     description={lynko.description}
                     pronouns={underName ? "" : lynko.pronouns}
+                    layout={lynko.style.buttonLayout}
                     buttons={lynko.buttons}
                     theme={theme}
             />

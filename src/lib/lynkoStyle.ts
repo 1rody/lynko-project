@@ -38,6 +38,7 @@ export function cardStyle(lynko: Lynko) {
         fontFamily: `"${style.font}", sans-serif`,
         "--lynko-display": `"${style.displayFont}", cursive`,
         "--lynko-justify": justifyByAlign[style.align],
+        "--lynko-text-scale": style.textScale / 100,
         "--lynko-websites-justify": justifyByAlign[style.websitesAlign],
         "--lynko-button": `"${style.buttonFont}", sans-serif`,
     } as React.CSSProperties;

@@ -3,7 +3,7 @@
 import { useLynko } from "@/src/context/LynkoContext";
 import { icons } from "lucide-react";
 import LynkoIcon from "@/src/components/lynko/parts/LynkoIcon";
-import type { PronounsPlace, ThemeName, BannerFit, BannerPosition, LynkoAlign, LynkoTheme, SectionId } from "@/src/types/lynko";
+import type { ButtonLayout, PronounsPlace, ThemeName, BannerFit, BannerPosition, LynkoAlign, LynkoTheme, SectionId } from "@/src/types/lynko";
 import Link from "next/link";
 import { useState } from "react";
 import { downloadLynko } from "@/src/lib/downloadLynko";
@@ -27,6 +27,11 @@ const bannerPositions: { key: BannerPosition; label: string }[] = [
 ];
 const bannerFits: BannerFit[] = ["cover", "contain", "fill"];
 const aligns: LynkoAlign[] = ["left", "center", "right"];
+const buttonLayouts: { key: ButtonLayout; label: string }[] = [
+    { key: "stack", label: "Stacked" },
+    { key: "inline", label: "Inline" },
+    { key: "icons", label: "Icons only" },
+];
 const pronounsPlaces: { key: PronounsPlace; label: string }[] = [
     { key: "name", label: "Under name" },
     { key: "description", label: "Under description" },
@@ -230,6 +235,10 @@ export default function SideBar() {
                         </li>
                     ))}
                 </ol>
+                <label className="flex justify-between items-center gap-4">
+                    <span>Scale <span className="text-xs text-gray-500 font-mono">{lynko.style.textScale}%</span></span>
+                    <input type="range" min={70} max={150} step={5} value={lynko.style.textScale} onChange={(e) => setStyle("textScale", Number(e.target.value))} className="accent-black" />
+                </label>
                 <datalist id="google-fonts">
                     {fonts.map((font) => <option key={font} value={font} />)}
                 </datalist>
@@ -296,6 +305,13 @@ export default function SideBar() {
 
             <section className={sectionStyle}>
                 <p className={titleStyle}>Buttons</p>
+                <ol className="flex gap-2">
+                    {buttonLayouts.map((layout) => (
+                        <li key={layout.key} className="flex-1">
+                            <button onClick={() => setStyle("buttonLayout", layout.key)} className={`${lynko.style.buttonLayout === layout.key ? primaryButton : ghostButton} w-full py-2 text-sm`}>{layout.label}</button>
+                        </li>
+                    ))}
+                </ol>
                 {lynko.buttons.map((button, index) => (
                     <div key={index} className="flex flex-col gap-2 border-1 border-gray-200 rounded-3xl p-3">
                         <input type="text" placeholder="Label" value={button.name} onChange={(e) => updateButton(index, { ...button, name: e.target.value })} className={inputStyle} />

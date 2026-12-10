@@ -44,6 +44,8 @@ socialsWebsite: [
         align: "left",
         websitesAlign: "right",
         pronounsPlace: "name",
+        buttonLayout: "stack",
+        textScale: 100,
         font: "Geist",
         displayFont: "Badeen Display",
         buttonFont: "Geist",

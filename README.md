@@ -7,7 +7,7 @@ Click, create, download and host it in any place.
 
 ---
 
-## ✨ Features
+## Features
 
 **Editor**
 - Live preview: every change shows up instantly
@@ -15,6 +15,7 @@ Click, create, download and host it in any place.
 - Icons on links and buttons: pick any [Lucide](https://lucide.dev) icon or upload your own
 - Pronouns under the name or under the description
 - Reorder the sections (header, main, footer) and the buttons
+- Button layouts: stacked, inline or icons only
 
 **Style**
 - Dark and light themes, plus custom colors for the card and the page (each theme keeps your edits)
@@ -24,6 +25,7 @@ Click, create, download and host it in any place.
 - Border width, color and radius
 - Text alignment: left, center or right (website links can be aligned on their own)
 - Any font from Google Fonts, with a separate font for the buttons
+- Text scale
 - Hover and click animations on the card and the buttons
 - Description text that rescales on mobile
 
@@ -34,7 +36,7 @@ Click, create, download and host it in any place.
 - Responsive on phone, tablet and desktop
 - **Created with Lynko** badge on every published lynko
 
-## 🧰 Stack
+## Stack
 
 | | |
 |---|---|
@@ -44,7 +46,7 @@ Click, create, download and host it in any place.
 | Icons | Lucide (lucide-react), Icons8 |
 | Runtime | bun |
 
-## 🚀 Getting started
+## Getting started
 
 ```bash
 bun install
@@ -75,12 +77,17 @@ bun dev       # or npm run dev
 
 To change texts, colors or links later, edit `lynko.json`.
 
-## 📁 Structure
+## Documentation
+
+Full software documentation (Pressman model): [English](docs/DOCUMENTATION.en.md) · [Português](docs/DOCUMENTATION.pt-BR.md)
+
+## Structure
 
 ```
 src/
-├── app/            # pages (landing, creation, lynko/rody)
+├── app/            # pages (landing, faq, creation, lynko/rody)
 ├── components/
+│   ├── faq/        # faq page
 │   ├── landing/    # hero, how-to
 │   ├── layout/     # navigation, footer, editor sidebar
 │   └── lynko/      # the lynko model and its parts
@@ -94,7 +101,7 @@ src/
 
 ---
 
-## 💜 Credits
+## Credits
 
 **Personally, the base design, the landing page and the idea are mine.**
 The back-end and the features were ideas created part by me and part by Claude.
@@ -121,6 +128,7 @@ Special thanks to @detrew and to Claude, who made my bigger learning in Next.js 
 - Page background, glass effect, border, text alignment and Google Fonts
 - Banner with position, fit, padding and radius
 - Themes that keep your edits, hover/click animations and mobile text rescale
+- Button layouts (stacked, inline, icons only) and text scale
 - Landing clip of the editor creating a lynko from the mock (`public/assets/LynkoClip.webm` / `.mp4`)
 - Link and button icons (Lucide or upload), buttons font, pronouns place and website links alignment
 - Responsive editor (mobile edit/preview toggle) and browser tests
@@ -129,14 +137,14 @@ Special thanks to @detrew and to Claude, who made my bigger learning in Next.js 
 
 | | Code |
 |---|:---:|
-| Rody | ~60% |
-| Claude | ~40% |
+| Rody | ~55% |
+| Claude | ~45% |
 
 Idea, design and landing page: **100% Rody**.
 
 ---
 
-## 🔮 What's next
+## What's next
 
 Maybe more updates soon!
 Want to give a suggestion? Talk to me.

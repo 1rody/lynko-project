@@ -29,12 +29,16 @@ export type LynkoAlign = "left" | "center" | "right";
 export type BannerPosition = "top" | "bottom" | "behind";
 export type BannerFit = "cover" | "contain" | "fill";
 
+export type ButtonLayout = "stack" | "inline" | "icons";
 export type PronounsPlace = "name" | "description";
 
 export type LynkoStyle = {
     align: LynkoAlign;
     websitesAlign: LynkoAlign;
     pronounsPlace: PronounsPlace;
+    buttonLayout: ButtonLayout;
+    // percent, 100 = normal size
+    textScale: number;
     font: string;
     displayFont: string;
     buttonFont: string;

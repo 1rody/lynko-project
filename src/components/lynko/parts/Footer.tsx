@@ -12,7 +12,7 @@ type FooterProps = {
 
 export default function Footer({ socialLinks, socialsWebsite, theme }: FooterProps) {
     return (
-        <footer id="social-links" className="flex flex-col gap-4 justify-center">
+        <footer id="social-links" className="[zoom:var(--lynko-text-scale)] flex flex-col gap-4 justify-center">
             <div className="flex gap-4 [justify-content:var(--lynko-justify)]">
                 {socialLinks.map((link, index) => (
                     <Link key={index} href={link.url} className="flex items-center gap-1" style={{ color: theme.text }}>

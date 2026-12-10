@@ -17,10 +17,10 @@ export default function Navigation() {
                         <Link href="https://github.com/1rody/lynko-project">github</Link>
                     </li>
                     <li className="border-b-1 border-b-white active:scale-90 duration-200 hover:border-b-1 lg:px-2 hover:border-b-black duration-200 ">
-                        <Link href="/">FAQ</Link>
+                        <Link href="/faq">FAQ</Link>
                     </li>
                     <li className="border-b-1 border-b-white active:scale-90 duration-200 hover:border-b-1 lg:px-2 hover:border-b-black duration-200 ">
-                        <Link href="/">contribute</Link>
+                        <Link href="https://github.com/1rody/lynko-project">contribute</Link>
                     </li>
                 </ol>
                 <ol className="backdrop-blur-3xl border-1 text-xl flex-nowrap flex items-center justify-center px-3 py-1 rounded-4xl lg:flex hidden gap-5 border-gray-200">

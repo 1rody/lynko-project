@@ -127,13 +127,18 @@ export default function Home() {
         ),
         main: (
             <main>
-                {lynko.buttons.map((button, index) => {
-                    const buttonStyle = { background: theme.button, color: theme.buttonText };
-                    if (button.action === "copy") {
-                        return <CopyButton key={index} text={lynko.description} label={button.name} icon={button.icon} style={buttonStyle} />;
-                    }
-                    return <a key={index} className="btn" style={buttonStyle} href={button.url ?? "#"} target="_blank">{button.icon && <img src={button.icon} alt="" width={20} height={20} />}{button.name}</a>;
-                })}
+                <div className={"buttons " + style.buttonLayout} style={{ justifyContent: style.buttonLayout === "icons" ? justify[align] : undefined }}>
+                    {lynko.buttons.map((button, index) => {
+                        const buttonStyle = { background: theme.button, color: theme.buttonText };
+                        const content = style.buttonLayout === "icons"
+                            ? (button.icon ? <img src={button.icon} alt="" width={24} height={24} /> : button.name.charAt(0))
+                            : <>{button.icon && <img src={button.icon} alt="" width={20} height={20} />}<span className="label">{button.name}</span></>;
+                        if (button.action === "copy") {
+                            return <CopyButton key={index} text={lynko.description} label={button.name} style={buttonStyle}>{content}</CopyButton>;
+                        }
+                        return <a key={index} className="btn" title={button.name} style={buttonStyle} href={button.url ?? "#"} target="_blank">{content}</a>;
+                    })}
+                </div>
                 <p className="description">{lynko.description}</p>
                 {style.pronounsPlace !== "name" && <span className="pronouns" style={{ color: theme.accent }}>{lynko.pronouns}</span>}
             </main>
@@ -161,6 +166,7 @@ export default function Home() {
                 backgroundColor: theme.page,
                 backgroundImage: lynko.pageImage ? "url(" + lynko.pageImage + ")" : undefined,
                 ["--display" as string]: '"' + style.displayFont + '", cursive',
+                ["--text-scale" as string]: style.textScale / 100,
                 ["--button" as string]: '"' + style.buttonFont + '", sans-serif',
             }}
         >
@@ -200,15 +206,14 @@ const copyButton = `"use client";
 type CopyButtonProps = {
     text: string;
     label: string;
-    icon?: string;
     style: React.CSSProperties;
+    children: React.ReactNode;
 };
 
-export default function CopyButton({ text, label, icon, style }: CopyButtonProps) {
+export default function CopyButton({ text, label, style, children }: CopyButtonProps) {
     return (
-        <button className="btn" style={style} onClick={() => navigator.clipboard.writeText(text)}>
-            {icon && <img src={icon} alt="" width={20} height={20} />}
-            {label}
+        <button className="btn" title={label} style={style} onClick={() => navigator.clipboard.writeText(text)}>
+            {children}
         </button>
     );
 }
@@ -221,7 +226,14 @@ const globals = `* { box-sizing: border-box; margin: 0; }
 .banner { background-position: center; background-repeat: no-repeat; flex-shrink: 0; }
 .banner.behind { display: flex; flex-direction: column; justify-content: flex-end; }
 h1 { overflow-wrap: anywhere; }
-@media (max-width: 640px) { .card { --card-pad: 24px; } .description { font-size: 16px; line-height: 1.375; } h1 { font-size: 60px; } }
+@media (max-width: 640px) { .card { --card-pad: 24px; } .buttons { display: flex; flex-direction: column; gap: 16px; }
+.buttons.inline { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.buttons.inline .btn { flex: 1; min-width: 40%; }
+.buttons.icons { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.buttons.icons .btn { width: 56px; height: 56px; padding: 0; border-radius: 50%; }
+.buttons.icons .label { display: none; }
+header, footer, .description, main .pronouns { zoom: var(--text-scale); }
+.description { font-size: 16px; line-height: 1.375; } h1 { font-size: 60px; } }
 .display { font-family: var(--display); }
 .hello { font-size: 24px; }
 h1 { font-size: 72px; line-height: 1; margin-top: -8px; }

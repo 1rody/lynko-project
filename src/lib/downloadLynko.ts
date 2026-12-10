@@ -18,13 +18,18 @@ export function buildHtml(data: Lynko) {
     const pronouns = `<span class="pronouns" style="color:${theme.accent}">${escape(lynko.pronouns)}</span>`;
     const icon = (src: string, size: number) => (src ? `<img src="${escape(src)}" alt="" width="${size}" height="${size}">` : "");
 
+    const layout = lynko.style.buttonLayout;
+    // icons only: the icon, or the first letter when there is no icon
+    const label = (button: Lynko["buttons"][number]) => layout === "icons"
+        ? (button.icon ? icon(button.icon, 24) : escape(button.name.charAt(0)))
+        : `${icon(button.icon ?? "", 20)}<span class="label">${escape(button.name)}</span>`;
     const buttons = lynko.buttons
         .map((button) => {
             const style = `background:${theme.button};color:${theme.buttonText}`;
             if (button.action === "copy") {
-                return `<button class="btn" style="${style}" onclick="navigator.clipboard.writeText(document.getElementById('description').innerText)">${icon(button.icon ?? "", 20)}${escape(button.name)}</button>`;
+                return `<button class="btn" title="${escape(button.name)}" style="${style}" onclick="navigator.clipboard.writeText(document.getElementById('description').innerText)">${label(button)}</button>`;
             }
-            return `<a class="btn" style="${style}" href="${escape(button.url ?? "#")}" target="_blank">${icon(button.icon ?? "", 20)}${escape(button.name)}</a>`;
+            return `<a class="btn" title="${escape(button.name)}" style="${style}" href="${escape(button.url ?? "#")}" target="_blank">${label(button)}</a>`;
         })
         .join("");
 
@@ -45,7 +50,7 @@ export function buildHtml(data: Lynko) {
             </header>`,
         main: `
             <main>
-                ${buttons}
+                <div class="buttons ${layout}">${buttons}</div>
                 <p id="description" class="description">${escape(lynko.description)}</p>
                 ${underName ? "" : pronouns}
             </main>`,
@@ -88,7 +93,14 @@ export function buildHtml(data: Lynko) {
         .card { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; padding: 32px; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
         .card { position: relative; overflow: hidden; --card-pad: 32px; padding: var(--card-pad); }
         h1 { overflow-wrap: anywhere; }
-        @media (max-width: 640px) { .card { --card-pad: 24px; } .description { font-size: 16px; line-height: 1.375; } h1 { font-size: 60px; } }
+        @media (max-width: 640px) { .card { --card-pad: 24px; } .buttons { display: flex; flex-direction: column; gap: 16px; }
+        .buttons.inline { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+        .buttons.inline .btn { flex: 1; min-width: 40%; }
+        .buttons.icons { flex-direction: row; flex-wrap: wrap; gap: 12px; justify-content: ${justify}; }
+        .buttons.icons .btn { width: 56px; height: 56px; padding: 0; border-radius: 50%; }
+        .buttons.icons .label { display: none; }
+        header, footer, .description, main .pronouns { zoom: ${style.textScale / 100}; }
+        .description { font-size: 16px; line-height: 1.375; } h1 { font-size: 60px; } }
         .display { font-family: "${escape(style.displayFont)}", cursive; }
         .hello { font-size: 24px; }
         h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
