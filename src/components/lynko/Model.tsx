@@ -6,6 +6,7 @@ import Main from "@/src/components/lynko/parts/Main";
 import Footer from "@/src/components/lynko/parts/Footer";
 import { useLynko } from "@/src/context/LynkoContext";
 import type { SectionId } from "@/src/types/lynko";
+import { cardStyle, googleFontsUrl, pageStyle } from "@/src/lib/lynkoStyle";
 
 export default function Model() {
     const { lynko } = useLynko();
@@ -23,14 +24,9 @@ export default function Model() {
         footer: <Footer socialLinks={lynko.socialLinks} socialsWebsite={lynko.socialsWebsite} theme={theme} />,
     }
     return (
-        <section className="h-screen absolute z-4 flex w-full items-center justify-center">
-            <div id="lynk-model"  className="flex gap-4 flex-col rounded-4xl p-8 w-100 border-1 border-blue-300/10 shadow-xl" style={{
-                backgroundColor: theme.background,
-                color: theme.text,
-                backgroundImage: lynko.backgroundImage ? `url(${lynko.backgroundImage})` : undefined,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-            }}>
+        <section className="h-screen absolute z-4 flex w-full items-center justify-center" style={pageStyle(lynko)}>
+            <link rel="stylesheet" href={googleFontsUrl(lynko)} />
+            <div id="lynk-model" className="flex gap-4 flex-col p-8 w-100 shadow-xl" style={cardStyle(lynko)}>
                     {lynko.order.map((id) => (
                         <div key={id}>{sections[id]}</div>
                     ))}

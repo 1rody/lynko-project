@@ -1,4 +1,5 @@
 import type { Lynko, SectionId } from "@/src/types/lynko";
+import { googleFontsUrl, justifyByAlign, withAlpha } from "@/src/lib/lynkoStyle";
 
 function escape(text: string) {
     return text
@@ -8,7 +9,7 @@ function escape(text: string) {
         .replaceAll('"', "&quot;");
 }
 
-function buildHtml(lynko: Lynko) {
+export function buildHtml(lynko: Lynko) {
     const { theme } = lynko;
 
     const buttons = lynko.buttons
@@ -48,9 +49,17 @@ function buildHtml(lynko: Lynko) {
             </footer>`,
     };
 
+    const { style } = lynko;
     const background = lynko.backgroundImage
         ? `background-image:url(${lynko.backgroundImage});background-size:cover;background-position:center;`
         : "";
+    const pageBackground = lynko.pageImage
+        ? `background:${theme.page} url(${lynko.pageImage}) center/cover;`
+        : `background:${theme.page};`;
+    const cardColor = lynko.glass ? withAlpha(theme.background, style.opacity) : theme.background;
+    const glass = lynko.glass ? `backdrop-filter:blur(${style.blur}px);-webkit-backdrop-filter:blur(${style.blur}px);` : "";
+    const card = `background-color:${cardColor};color:${theme.text};${background}${glass}border:${style.borderWidth}px solid ${style.borderColor};border-radius:${style.radius}px;text-align:${style.align};font-family:"${escape(style.font)}",sans-serif;`;
+    const justify = justifyByAlign[style.align];
 
     return `<!doctype html>
 <html lang="en">
@@ -58,25 +67,25 @@ function buildHtml(lynko: Lynko) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escape(lynko.username)} | Lynko</title>
-    <link href="https://fonts.googleapis.com/css2?family=Badeen+Display&display=swap" rel="stylesheet">
+    <link href="${escape(googleFontsUrl(lynko))}" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; }
-        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: Arial, Helvetica, sans-serif; background: #f5f5f5; padding: 16px; }
-        .card { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; padding: 32px; border-radius: 32px; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
-        .display { font-family: "Badeen Display", cursive; }
+        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .card { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; padding: 32px; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        .display { font-family: "${escape(style.displayFont)}", cursive; }
         .hello { font-size: 24px; }
         h1 { font-size: 72px; line-height: 1; margin-top: -8px; }
         main { display: flex; flex-direction: column; gap: 16px; }
         .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 24px; text-align: center; text-transform: uppercase; font-weight: 900; font-size: 16px; text-decoration: none; cursor: pointer; }
         .description { margin-top: 16px; font-weight: 900; font-size: 20px; }
         footer { display: flex; flex-direction: column; gap: 16px; }
-        .socials { display: flex; gap: 16px; justify-content: center; }
-        .websites { display: flex; gap: 16px; justify-content: flex-end; padding: 8px; }
+        .socials { display: flex; gap: 16px; justify-content: ${justify}; }
+        .websites { display: flex; gap: 16px; justify-content: ${justify}; padding: 8px; }
         .website { padding: 0 8px; font-size: 24px; border-radius: 24px; text-decoration: none; }
     </style>
 </head>
-<body>
-    <div class="card" style="background-color:${theme.background};color:${theme.text};${background}">
+<body style="${pageBackground}">
+    <div class="card" style="${card}">
         ${lynko.order.map((id) => sections[id]).join("")}
     </div>
 </body>

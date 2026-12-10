@@ -18,7 +18,21 @@ export type LynkoTheme = {
     accent: string;
     button: string;
     buttonText: string;
+    page: string;
 }
+
+export type LynkoAlign = "left" | "center" | "right";
+
+export type LynkoStyle = {
+    align: LynkoAlign;
+    font: string;
+    displayFont: string;
+    borderWidth: number;
+    borderColor: string;
+    radius: number;
+    blur: number;
+    opacity: number;
+};
 
 export type Lynko = {
     username: string;
@@ -30,5 +44,8 @@ export type Lynko = {
     socialsWebsite: LynkoLink[];
     theme: LynkoTheme;
     backgroundImage?: string;
+    pageImage?: string;
+    glass: boolean;
+    style: LynkoStyle;
     order: SectionId[];
 };

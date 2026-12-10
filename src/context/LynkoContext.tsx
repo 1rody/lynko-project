@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState } from "react";
-import type { Lynko, LynkoButton, LynkoLink, LynkoTheme, SectionId } from "@/src/types/lynko";
+import type { Lynko, LynkoButton, LynkoLink, LynkoStyle, LynkoTheme, SectionId } from "@/src/types/lynko";
 import { defaultLynko } from "@/src/data/defaultLynko";
 
 type LynkoContextValue = {
@@ -9,6 +9,7 @@ type LynkoContextValue = {
     setField: <K extends keyof Lynko>(key: K, value: Lynko[K]) => void;
     setColor: (key: keyof LynkoTheme, value: string) => void;
     setTheme: (theme: LynkoTheme) => void;
+    setStyle: <K extends keyof LynkoStyle>(key: K, value: LynkoStyle[K]) => void;
     moveSection: (id: SectionId, direction: -1 | 1) => void;
     updateLink: (list: "socialLinks" | "socialsWebsite", index: number, link: LynkoLink) => void;
     addLink: (list: "socialLinks" | "socialsWebsite") => void;
@@ -30,7 +31,10 @@ export function LynkoProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) setLynko(JSON.parse(saved));
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            setLynko({ ...defaultLynko, ...parsed, theme: { ...defaultLynko.theme, ...parsed.theme }, style: { ...defaultLynko.style, ...parsed.style } });
+        }
         setLoaded(true);
     }, []);
 
@@ -49,6 +53,10 @@ export function LynkoProvider({ children }: { children: React.ReactNode }) {
 
     function setColor(key: keyof LynkoTheme, value: string) {
         setLynko((prev) => ({ ...prev, theme: { ...prev.theme, [key]: value } }));
+    }
+
+    function setStyle<K extends keyof LynkoStyle>(key: K, value: LynkoStyle[K]) {
+        setLynko((prev) => ({ ...prev, style: { ...prev.style, [key]: value } }));
     }
 
     function setTheme(theme: LynkoTheme) {
@@ -123,7 +131,7 @@ export function LynkoProvider({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <LynkoContext.Provider value={{ lynko, setField, setColor, setTheme, moveSection, updateLink, addLink, removeLink, addButton, updateButton, removeButton, moveButton, reset }}>
+        <LynkoContext.Provider value={{ lynko, setField, setColor, setTheme, setStyle, moveSection, updateLink, addLink, removeLink, addButton, updateButton, removeButton, moveButton, reset }}>
             {children}
         </LynkoContext.Provider>
     );

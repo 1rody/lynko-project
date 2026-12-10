@@ -12,8 +12,8 @@ type HeaderProps = {
 export default function Header({ username, hello, pronouns, theme }: HeaderProps) {
     return (
         <header id="header-content" style={{ color: theme.text }}>
-            <p className="font-badeen-display text-2xl">{hello}</p>
-            <h1 className="text-7xl font-badeen-display -mt-4 relative z-5">{username}</h1>
+            <p className="[font-family:var(--lynko-display)] text-2xl">{hello}</p>
+            <h1 className="text-7xl [font-family:var(--lynko-display)] -mt-4 relative z-5">{username}</h1>
             <span style={{ color: theme.accent }}>{pronouns}</span>
         </header>
     )

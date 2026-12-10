@@ -6,6 +6,7 @@ text: "#ffffff",
 accent: "#f87171",
 button: "#fecaca",
 buttonText: "#000000",
+page: "#1f1f1f",
 };
 
 export const lightTheme: LynkoTheme = {
@@ -14,6 +15,7 @@ export const lightTheme: LynkoTheme = {
      accent: "#2563eb",
      button: "#111111",
     buttonText: "#ffffff",
+     page: "#e5e5e5",
 };
 
 export const defaultLynko: Lynko = {
@@ -33,5 +35,16 @@ socialsWebsite: [
     { name: "luka.dev", url: "#", icon: "" },
     ],
     theme: darkTheme,
+    glass: false,
+    style: {
+        align: "left",
+        font: "Geist",
+        displayFont: "Badeen Display",
+        borderWidth: 1,
+        borderColor: "#93c5fd",
+        radius: 32,
+        blur: 24,
+        opacity: 35,
+    },
     order: ["header", "main", "footer"],
 };
