@@ -2,6 +2,7 @@
 
 import type { ButtonLayout, LynkoButton, LynkoTheme } from "@/src/types/lynko";
 import LynkoIcon from "@/src/components/lynko/parts/LynkoIcon";
+import Link from "next/link";
 
 type MainProps = {
     description: string;
@@ -30,7 +31,8 @@ export default function Main({ description, pronouns, buttons, layout, theme }: 
             <article className="flex flex-col gap-4 w-full">
                 <div className={layoutStyle[layout]}>
                 {buttons.map((button, index) => (
-                    <button
+                    <Link 
+                        href={button.url || "#"}
                         key={index}
                         title={button.name}
                         onClick={() => handleClick(button)}
@@ -40,7 +42,7 @@ export default function Main({ description, pronouns, buttons, layout, theme }: 
                         {layout === "icons"
                             ? (button.icon ? <LynkoIcon icon={button.icon} size={24} /> : button.name.charAt(0))
                             : <><LynkoIcon icon={button.icon ?? ""} />{button.name}</>}
-                    </button>
+                    </Link>
                 ))}
                 </div>
                 <p className="[zoom:var(--lynko-text-scale)] mt-4 font-black text-base leading-snug sm:text-xl sm:leading-normal" style={{ color: theme.text }}>
